@@ -30,6 +30,9 @@ const bom = JSON.parse(fs.readFileSync(
 const f1 = (x) => Number(x).toFixed(1);
 const f0 = (x) => Number(x).toFixed(0);
 const med = (m) => (m ? f0(m.median) : "not reached");
+const VERSION = S.version || "1.0.0";
+const pass = (ok) => (ok ? "passes" : "FAILS");
+const c4ok = fv.C4_clamp_above_envelope && fv.C4_clamp_protects_dut;
 
 // ---------------------------------------------------------------- helpers --
 const P = (text, opts = {}) => {
@@ -124,7 +127,7 @@ body.push(new Paragraph({
 }));
 body.push(P(`${au.name} · ORCID ${au.orcid}`, { after: 40, size: 20 }));
 body.push(P(au.affiliation, { after: 40, size: 19, italics: true }));
-body.push(P(`Version 1.0.0 · ${au.email}`, { after: 200, size: 19 }));
+body.push(P(`Version ${VERSION} · ${au.email}`, { after: 200, size: 19 }));
 if (PROVISIONAL) body.push(PROVISIONAL_BANNER);
 
 body.push(H("Abstract", HeadingLevel.HEADING_1));
@@ -214,8 +217,9 @@ body.push(P(
 body.push(H("3.2 What simulation caught that inspection did not", HeadingLevel.HEADING_2));
 body.push(P(
   `The per-channel front end was validated in ngspice before any of it was `
-  + `committed. Three defects surfaced there, each of which would have been `
-  + `expensive to find on a populated board:`));
+  + `committed. Two defects surfaced there, each of which would have been `
+  + `expensive to find on a populated board, and a third concerns how the `
+  + `simulation itself was read:`));
 body.push(bullet(
   `Without a compliance limiter, a sweep continuing past Voc runs to several `
   + `amperes. That is enough to destroy the module and to saturate the shunt `
@@ -229,9 +233,12 @@ body.push(bullet(
   + `calibration problem rather than a topology error. A Vbe-multiplier split `
   + `drive resolves it.`));
 body.push(bullet(
-  `The limiting resistor must be sized from the simulated clamp point rather `
-  + `than from the textbook 0.6 V ÷ I, because a discrete Vbe limiter has a `
-  + `soft knee and clamps well above the ideal value.`));
+  `The clamp point cannot be read off the output transistors alone. `
+  + `Version 1.0 inferred device current from the output-pair collector `
+  + `currents and modelled the error amplifier as an unbounded source; `
+  + `measured at the current-sense shunt, that model drove amperes into the `
+  + `device. The deck now limits the amplifier to its rails and measures `
+  + `current at the shunt, and the clamp is sized from that.`));
 body.push(P(
   `Four checks are now run by code/01_validate_frontend.py on every build. `
   + `The amplifier sinks up to ${f1(fv.C1_max_sink_mA)} mA of photocurrent `
@@ -240,10 +247,15 @@ body.push(P(
   + `${fv.C2_ina_input_limit_V} V instrumentation-amplifier limit; `
   + `large-signal settling is `
   + `${(fv.C3_settling_to_0p1pct_s * 1e6).toFixed(1)} µs against a `
-  + `${f0(fv.C3_firmware_dwell_s * 1000)} ms sweep dwell; and the clamp holds `
-  + `at ${f0(fv.C4_hardware_clamp_mA)} mA, above the `
-  + `${f0(fv.C4_spec_envelope_mA)} mA envelope and below the level that would `
-  + `endanger a device.`));
+  + `${f0(fv.C3_firmware_dwell_s * 1000)} ms sweep dwell; and the compliance `
+  + `limiter clamps at ${f0(fv.C4_hardware_clamp_mA)} mA against a `
+  + `${f0(fv.C4_spec_envelope_mA)} mA envelope, so check C4 `
+  + `${pass(c4ok)}.`
+  + (c4ok ? "" : ` The clamp sits inside the envelope the instrument is `
+    + `specified for, so the limiter would cut off legitimate forward-bias `
+    + `current. The limiting resistor and the base-drive network have to be `
+    + `redesigned and the check rerun before the design can be built; the `
+    + `clamp point also depends on the modelled amplifier drive impedance.`)));
 body.push(P(
   `Four-wire sensing is worth its connector cost: in simulation, 0.25 Ω of `
   + `lead and contact resistance per side puts `
@@ -254,7 +266,8 @@ body.push(P(
 body.push(...figure("fig1_frontend.png",
   `Figure 1. Simulated per-channel front end. (a) The instrument sweeping a `
   + `modelled 11 cm² minimodule, with the hardware compliance clamp at `
-  + `${f0(fv.C4_hardware_clamp_mA)} mA bounding the forward-bias excursion. `
+  + `${f0(fv.C4_hardware_clamp_mA)} mA bounding the forward-bias excursion `
+  + `(check C4 ${pass(c4ok)}). `
   + `(b) Generated power in quadrant IV. Simulated; not a measurement.`));
 
 body.push(H("4. Protocol conformance", HeadingLevel.HEADING_1));
@@ -331,13 +344,16 @@ body.push(P(
   + `labels which is which. T80 is measured from the initial value; Ts80 from `
   + `the post-burn-in peak; and an extrapolated T80 is produced only when the `
   + `threshold was not reached within the run, always flagged as an `
-  + `extrapolation with its model parameters and its extrapolation factor `
-  + `stated. A metric that cannot be computed returns the reason it cannot, `
+  + `extrapolation. It is fitted only to the decay after burn-in, with two `
+  + `models (linear and stretched exponential); the range between them is `
+  + `reported and the conservative end is quoted. A metric that cannot be computed returns the reason it cannot, `
   + `not a null, so a blank in a table can always be traced.`));
 body.push(P(
-  `The burn-in break point is fitted from where the smoothed decay rate falls `
-  + `below a fixed fraction of its initial magnitude, and the detector refuses `
-  + `a break lying past half the run — that is long-term decay, not burn-in. `
+  `Burn-in is fitted, not eyeballed: the first half of the run is fitted with `
+  + `an exponential burn-in on top of a linear long-term decay, and burn-in `
+  + `ends after three of its time constants. It is accepted only as a loss of `
+  + `at least 1 % that decays at least four times faster than what follows, `
+  + `and the detector refuses a burn-in ending past half the run. `
   + `This surfaced a real constraint during the build: a fixed daily J–V `
   + `cadence cannot resolve an hours-scale burn-in at all, and the detector `
   + `initially returned break points later than T80, which is impossible. The `
@@ -388,7 +404,14 @@ body.push(bullet(
   + `returning plausible-looking numbers.`));
 body.push(bullet(
   `The compliance clamp value is simulated with generic transistor `
-  + `parameters. The built clamp will differ and must be measured per channel.`));
+  + `parameters and a modelled amplifier drive. In the corrected simulation it `
+  + `lies below the current envelope, so the limiter must be redesigned; the `
+  + `built clamp will differ again and must be measured per channel.`));
+body.push(bullet(
+  `Two further hardware issues are open: the voltage-sense chain as `
+  + `specified (gain 1/6 into a ±1.2 V converter) saturates at 7.2 V, below `
+  + `a minimodule's open-circuit voltage, and eight channels sinking `
+  + `photocurrent exceed the 100 mA rating of the −5 V charge pump.`));
 body.push(bullet(
   `The protocol encoding is the author's reading of the consensus statement, `
   + `not a normative standard, and is not endorsed by the ISOS community or by `
@@ -468,7 +491,7 @@ const doc = new Document({
         children: [new Paragraph({
           alignment: AlignmentType.CENTER,
           children: [new TextRun({
-            children: [PROVISIONAL ? "PROVISIONAL · " : "", "pvvigil v1.0.0 · ",
+            children: [PROVISIONAL ? "PROVISIONAL · " : "", `pvvigil v${VERSION} · `,
                        PageNumber.CURRENT],
             size: 16, color: "666666",
           })],

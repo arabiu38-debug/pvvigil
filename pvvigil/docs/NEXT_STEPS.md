@@ -8,8 +8,12 @@
   every correction the procedure needs.
 - Implement and bench-verify the four hardware methods in `hal/pi.py`.
 - Execute `docs/CALIBRATION.md` in full and publish the calibration constants.
-- Measure the compliance clamp per channel; replace the simulated 271 mA
-  everywhere it appears.
+- Resolve the open design issues in `hardware/DESIGN.md` §9 before routing:
+  redesign the compliance limiter and base drive (the corrected simulation
+  clamps at 123 mA, inside the envelope), rescale the voltage-sense chain so
+  it covers −2 to +14.5 V, give the −5 V rail enough current for eight sinking
+  channels, and confirm the range switch's rating and placement.
+- Measure the compliance clamp per channel and record it.
 - Cross-validate against a commercial source-measure unit on a stable silicon
   reference cell.
 

@@ -16,7 +16,7 @@ logger and the checklist exporter are all the code that will run on hardware.
 
 ALL OUTPUT IS SIMULATED. No value here is a measurement.
 
-Runtime is a few minutes. Idempotent: reruns overwrite.
+Runtime is a few seconds. Idempotent: reruns overwrite.
 """
 from __future__ import annotations
 
@@ -86,6 +86,7 @@ def make_run(run_id, protocol, bias, duration_h, env_fn, seed,
         jv=SweepConfig(v_start=-0.5, v_end=8.0, step_V=0.05, dwell_s=0.050,
                        preconditioning="none"),
         operator="A. Rabiu",
+        device_active_area_cm2=11.0,
         device_description=(
             "SIMULATED 11 cm2 p-i-n minimodule, 7 sub-cells in series "
             "(model only; not a fabricated device)"

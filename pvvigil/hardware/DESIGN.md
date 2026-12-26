@@ -30,7 +30,7 @@ recorded in the data, rather than left to the operator's notebook.
 | Channels | 8 | Two ADS131M08, two AD5686R |
 | Voltage range at the device | −2.0 to +14.5 V | DAC ×3.3 scaler with −2 V offset |
 | Current envelope | ±200 mA | Design specification |
-| Hardware compliance clamp | ≈271 mA (simulated) | 6.2 Ω limiter, `hardware/spice/` |
+| Hardware compliance clamp | 123 mA in the corrected simulation; inside the envelope, open (§9) | 6.2 Ω limiter, `hardware/spice/` |
 | Voltage sense | 4-wire Kelvin, differential | INA828, G = 1/6 |
 | Current sense | dual range, 1 Ω / 100 Ω, autoranged | INA828 G = 5, ADG1219 |
 | Positive rail | +18 V | LM317 from 24 V |
@@ -69,9 +69,10 @@ the opposite quadrant and steal roughly 9 mA even at Isc — a 28 % current
 error that would have looked like a calibration problem on the bench. The
 Vbe-multiplier split drive gives each limiter its own reference.
 
-`Rlim` is 6.2 Ω, sized from the *simulated* clamp point rather than the
-textbook 0.6 V ÷ I: the discrete limiter has a soft knee and clamps well above
-the ideal value.
+`Rlim` is 6.2 Ω. v1.0 sized it from a simulated clamp point of 266–271 mA,
+but that number came from the output-pair currents of a deck with an
+unbounded amplifier model. Corrected, the deck clamps at 123 mA, inside the
+envelope, so `Rlim` and the base drive need redesign (§9).
 
 ## 4. Kelvin sensing
 
@@ -106,7 +107,9 @@ divide-by-zero where its T80 should be — which is how the omission was found.
 
 ## 7. What is not in this release
 
-- **No routed PCB.** Schematic capture, netlist and simulation only. Layout,
+- **No schematic or netlist file.** `hardware/schematic/` is empty; the design
+  exists as this document, the BOM and the single-channel SPICE deck.
+- **No routed PCB.** Layout,
   particularly the guarding around the Kelvin sense traces and the thermal
   design for the output transistors, is the first task of v1.1.
 - **No bench-verified drivers.** `firmware/pvvigil/hal/pi.py` is written
@@ -120,8 +123,39 @@ divide-by-zero where its T80 should be — which is how the omission was found.
 
 ```bash
 sudo apt-get install ngspice
-python code/01_validate_frontend.py
+python code/01_validate_frontend.py   # fails if ngspice writes no output
 ```
 
 Writes `hardware/spice/frontend_validation.json` with checks C1–C4 and the
 simulated J–V curve used in Figure 1.
+
+## 9. Open design issues (review of 2026-12-25)
+
+These were found after the v1.0.0 release and are **not resolved**. Each needs
+a design decision by the author before a PCB is routed. None is fixed by a
+firmware change.
+
+1. **The compliance clamp sits inside the envelope.** v1.0 read device current
+   from the output-pair collector currents and modelled the error amplifier
+   as an unbounded source; measured at the shunt, that model drove 3.35 A into
+   the device and the reported 266 mA clamp was not what the deck showed.
+   With the amplifier limited to its rails and current measured at the shunt,
+   the limiter clamps at **123 mA**, below the ±200 mA envelope (check C4
+   fails). The clamp point also depends on the base drive the amplifier can
+   deliver, which the deck represents only by the 1 kΩ output impedance of the
+   amplifier model. Design the base-drive network, then size `Rlim` from the
+   corrected simulation.
+2. **The voltage-sense chain saturates at 7.2 V.** An INA828 at G = 1/6 into an
+   ADS131M08 (±1.2 V full scale with its internal reference) clips above
+   1.2 × 6 = 7.2 V, below the ~8 V Voc this instrument exists for. The INA828's
+   minimum gain is 1, so G = 1/6 also needs a divider ahead of it. About 1/14
+   attenuation covers −2 to +14.5 V. `firmware/pvvigil/hal/pi.py`
+   (`INA_GAIN_VOLTAGE`) must change with the hardware.
+3. **The −5 V rail is overloaded.** In quadrant IV the photocurrent sinks into
+   the negative rail (check C1). Eight channels at ~33 mA is ~265 mA plus the
+   amplifier supply current; the LT1054 is rated for 100 mA.
+4. **The range switch's ratings are unchecked.** The ADG1219 is an SPDT switch
+   with ~120 Ω typical on-resistance; a continuous-current rating of about
+   30 mA is reported but has not been confirmed from the datasheet. If it sits
+   in the current path it cannot carry a module's current or sit in series
+   with a 1 Ω shunt. The design does not yet show where it sits.

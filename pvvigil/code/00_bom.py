@@ -38,12 +38,14 @@ PARTS = [
     ("Q4", 1, "BC857B", "Nexperia", "PNP compliance limiter, sink direction", 0.10, "channel", ""),
     ("U11", 1, "INA828IDR", "Texas Instruments", "Instrumentation amplifier, Kelvin voltage sense", 4.60, "channel", ""),
     ("U12", 1, "INA828IDR", "Texas Instruments", "Instrumentation amplifier, shunt current sense", 4.60, "channel", ""),
-    ("U13", 1, "ADG1219BRJZ", "Analog Devices", "SPST analog switch, shunt range selection", 2.10, "channel", ""),
+    ("U13", 1, "ADG1219BRJZ", "Analog Devices", "SPDT analog switch, shunt range selection", 2.10, "channel",
+     "Check continuous-current rating and on-resistance against its place in the current path (hardware/DESIGN.md s9)"),
     ("R1", 1, "PCS2512 1R0 0.1%", "Vishay", "1 ohm precision shunt, high-current range", 3.20, "channel",
      "0.1 % tolerance, 15 ppm/degC; the dominant current-accuracy term"),
     ("R2", 1, "PCS2512 100R 0.1%", "Vishay", "100 ohm precision shunt, low-current range", 3.20, "channel", ""),
     ("R3", 1, "MRA05 6R2 1% 2W", "TE Connectivity", "6.2 ohm compliance-limit resistor, 2 W", 0.55, "channel",
-     "Sized from the simulated clamp point (271 mA), not the ideal 0.6 V/Rlim"),
+     "UNDER REDESIGN: the corrected simulation clamps at 123 mA, inside the 200 mA "
+     "envelope; resize with the base drive before ordering (hardware/DESIGN.md s9)"),
     ("R4-R9", 6, "0.1% thin film 0805", "Vishay", "Scaler and divider network, 0.1 %, 25 ppm/degC", 0.22, "channel", ""),
     ("J1", 1, "Phoenix 1803633", "Phoenix Contact", "4-pole terminal block: force high/low, sense high/low", 1.85, "channel",
      "Four poles per channel is what makes Kelvin sensing possible"),
@@ -61,7 +63,8 @@ PARTS = [
     ("PS1", 1, "MEAN WELL RS-50-24", "MEAN WELL", "24 V 50 W supply", 18.00, "board", ""),
     ("U30", 1, "LM317T + heatsink", "Texas Instruments", "18 V analog positive rail regulator", 2.40, "board", ""),
     ("U31", 1, "LT1054CN8", "Analog Devices", "Charge-pump inverter for the -5 V rail", 4.30, "board",
-     "The negative rail is what allows reverse bias for ISOS-V"),
+     "The negative rail is what allows reverse bias for ISOS-V. Rated 100 mA: too "
+     "little for eight channels sinking ~33 mA each (hardware/DESIGN.md s9)"),
     ("U32", 1, "TPS7A4901DGNR", "Texas Instruments", "Low-noise LDO, analog supply", 3.10, "board", ""),
     # --- chamber and lamp interface ---
     ("K1", 1, "G5V-2-H1 relay module", "Omron", "Characterisation-lamp switching for dark-storage protocols", 6.80, "board",

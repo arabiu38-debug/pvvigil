@@ -1,6 +1,8 @@
 # pvvigil
 
 **Status: v1.0.0, released 2026-09-03. Author-verified.**
+**This tree is 1.0.1.dev0: post-release fixes from a review, NOT author-verified.
+See [`CHANGELOG.md`](CHANGELOG.md).**
 **No hardware has been built. Every number in this repository is simulated.**
 
 An open-hardware eight-channel source-measure instrument for ageing thin-film
@@ -61,24 +63,33 @@ sudo apt-get install ngspice          # for the front-end validation
 
 python code/00_bom.py                 # bill of materials
 python code/01_validate_frontend.py   # SPICE checks C1-C4
-python code/02_run_demo.py            # simulated ISOS campaign (~15 s)
+python code/02_run_demo.py            # simulated ISOS campaign (~6 s)
 python code/03_qa.py                  # QA report and stats.json
 python code/04_figures.py             # figures
-python -m pytest tests/ -q            # 32 tests
+npm install docx && node code/05_report.js   # technical report
+python -m pytest tests/ -q            # 57 tests
 ```
 
 Running a protocol against the simulated backend:
 
 ```python
 from pvvigil import Run, RunConfig, get_backend
+from pvvigil.hal.base import Environment
 
 hal = get_backend("sim", n_channels=8)      # or "pi" on real hardware
 cfg = RunConfig(run_id="my_run", protocol="ISOS-L-3", bias="mppt",
-                duration_h=1000.0)
-meta = Run(hal, cfg, "out/").execute()
+                duration_h=1000.0, sample_interval_s=900.0,
+                jv_interval_s=86400.0)
+# the simulated chamber: 65 C, 24 C ambient, 50 % RH, 1 sun
+chamber = lambda t: Environment(65.0, 24.0, 50.0, 1000.0)
+meta = Run(hal, cfg, "out/").execute(environment_fn=chamber)
 
 print(meta["conformance"]["achieved_protocol"])
 ```
+
+The simulated backend runs in simulated time, so this takes a few seconds. On
+real hardware the same call takes the declared 1000 h: the logger waits out
+each sample interval and timestamps every row from the clock.
 
 Analysing any logger's output:
 
@@ -117,7 +128,8 @@ sophistication levels each.
 ## Three things the simulation caught
 
 The front end was validated in ngspice before any of it was committed, and
-that is where three defects surfaced that inspection had missed:
+that is where two defects surfaced that inspection had missed, and a third
+was later found in how the simulation was read:
 
 - Without a compliance limiter, a sweep past Voc runs to several amps — enough
   to destroy the module and saturate the shunt amplifier.
@@ -125,8 +137,11 @@ that is where three defects surfaced that inspection had missed:
   their base–collector junctions forward-bias in the opposite quadrant and
   steal about 9 mA even at Isc. That is a 28 % current error that would have
   looked, on the bench, like a calibration problem.
-- The clamp resistor has to be sized from the simulated clamp point, not from
-  the textbook 0.6 V ÷ I, because a discrete Vbe limiter has a soft knee.
+- The clamp point cannot be read from the output-transistor currents. v1.0
+  did that, with an unbounded amplifier model, and reported a 266 mA clamp.
+  Measured at the current-sense shunt with the amplifier limited to its rails,
+  the clamp is at 123 mA, inside the 200 mA envelope. The limiter has to be
+  redesigned; see `hardware/DESIGN.md` §9.
 
 A fourth came out of the demonstration run: dark-storage protocols age in the
 dark but must be *characterised* under light, or every T80 is a
@@ -147,8 +162,10 @@ standards body.
 
 No board has been fabricated. No PCB has been routed. The Raspberry Pi drivers
 are written against datasheets and raise `NotImplementedError` rather than
-returning plausible numbers. Every performance figure here is a circuit
-simulation or a device model.
+returning plausible numbers. No schematic file ships yet; the design exists as
+`hardware/DESIGN.md`, the BOM and the single-channel SPICE deck. Every
+performance figure here is a circuit simulation or a device model. Open
+hardware design issues are listed in `hardware/DESIGN.md` §9.
 
 Full list: [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md). Read it first.
 

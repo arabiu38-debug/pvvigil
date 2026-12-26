@@ -1,7 +1,8 @@
 # pvvigil — Build Spec
 
-**Status: executed. This spec governed the v1.0.0 build; the repository
-implements it in full. Update it before changing the code.**
+**Status: executed. This spec governed the v1.0.0 build. Post-release
+amendments (1.0.1.dev0, not author-verified) are listed at the end; see also
+`CHANGELOG.md`.**
 
 ```
 PROJECT:   pvvigil — an ISOS-conformant open-hardware stability logger for
@@ -98,3 +99,18 @@ ASSUMPTIONS (author-confirmed at release):
   A5  CONFIRMED. No figure or document states a measured performance
       number. Every performance figure in v1.0 is simulated and labelled.
 ```
+
+## Amendments after v1.0.0 (2026-12-25, not author-verified)
+
+- OUTPUTS: `hardware/schematic/*.svg` and a netlist were not produced; the
+  directory is empty. `VERIFY_CHECKLIST.md` became `VERIFICATION_RECORD.md`.
+- Conformance: light, humidity excursions, laboratory ambient, thermal-cycle
+  range and missing data are now judged; 65 or 85 °C setpoints can be
+  declared; ISOS-V-3 humidity is 85 % per Table 1.
+- Timing: elapsed time and timestamps are read from a clock; the logger waits
+  out each sample interval.
+- T80/Ts80: burn-in is fitted as an exponential on a linear decay; the
+  extrapolated T80 is a two-model range.
+- Front-end validation: device current is measured at the shunt and the
+  amplifier is limited to its rails. C4 fails (clamp 123 mA); the limiter
+  needs redesign. Open hardware issues: `hardware/DESIGN.md` §9.

@@ -224,4 +224,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--provisional", action="store_true",
                     help="overlay a provisional watermark on unverified work")
+    ap.add_argument("--final", action="store_true",
+                    help="build in released form (the default; accepted so the "
+                         "command in docs/VERIFICATION_RECORD.md works)")
     main(ap.parse_args().provisional)

@@ -64,9 +64,11 @@ Populate channel 0 only: U10, Q1–Q4, U11–U13, R1–R9, J1.
    linearly. Departure from linearity above about 8 V means the output stage
    is running out of headroom — check the +18 V rail under load.
 10. **Verify the compliance clamp.** Replace the dummy load with 10 Ω. Command
-    5 V. Ohm's law would give 500 mA; the limiter must hold it near 270 mA.
-    Record the actual clamp current — the simulated value is 271 mA and the
-    built value will differ.
+    5 V. Ohm's law would give 500 mA; the limiter must hold it above the
+    200 mA envelope and well below damage. **Blocked:** the corrected
+    simulation clamps at 123 mA, inside the envelope, so `Rlim` and the base
+    drive must be redesigned first (`hardware/DESIGN.md` §9). Record the
+    actual clamp current; the built value will differ from any simulation.
 
     If the current does not clamp, stop. Every subsequent step risks a module.
 
@@ -102,7 +104,7 @@ Populate channel 0 only: U10, Q1–Q4, U11–U13, R1–R9, J1.
 
 ## Stage 7 — End-to-end
 
-19. Run the test suite: `python -m pytest tests/ -q` — 32 tests must pass.
+19. Run the test suite: `python -m pytest tests/ -q` — all 57 tests must pass.
 20. Run a one-hour ISOS-L-1 on dummy loads and confirm the logger writes all
     three files and a conformance verdict.
 21. Proceed to `docs/CALIBRATION.md`. **The instrument is not usable for

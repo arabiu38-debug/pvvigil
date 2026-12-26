@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pvvigil-analysis"
-version = "1.0.0"
+version = "1.0.1.dev0"
 description = "Degradation metrics and ISOS checklist export for PV stability runs"
 readme = "README.md"
 requires-python = ">=3.9"

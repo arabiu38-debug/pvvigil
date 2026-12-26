@@ -17,6 +17,7 @@ import pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "firmware"), str(ROOT / "analysis")]
 
+import pvvigil                                        # noqa: E402
 from pvvigil.protocols import isos                    # noqa: E402
 import pvvigil_analysis as pva                        # noqa: E402
 from pvvigil_analysis import checklist as cl          # noqa: E402
@@ -68,8 +69,10 @@ def main() -> dict:
         lines.append(s)
         print(s)
 
+    version = pvvigil.__version__
+    stats["version"] = version
     w("=" * 74)
-    w("pvvigil QA REPORT  --  v1.0.0 RELEASE")
+    w(f"pvvigil QA REPORT  --  v{version}")
     w("=" * 74)
     w("ALL DEVICE DATA IN THIS REPORT IS SIMULATED. The pvvigil HAT does not")
     w("exist yet. No value below is a measurement of a physical device.")
@@ -94,6 +97,9 @@ def main() -> dict:
     ]
     for name, ok, detail in checks:
         w(f"  [{'PASS' if ok else 'FAIL'}] {name:<48s} {detail}")
+    if fv.get("current_measured_at"):
+        w(f"  Device current measured {fv['current_measured_at']}; "
+          f"error amplifier modelled as {fv.get('error_amp_model', 'ideal')}")
     w(f"  Kelvin sensing removes {fv['two_wire_error_at_mpp_mV']:.1f} mV of lead error at MPP")
     w(f"  (a two-wire design would carry that error into every Voc reading)")
     w("")
@@ -170,6 +176,20 @@ def main() -> dict:
         s_t80 = summ("T80", t80s, "h")
         s_ts80 = summ("Ts80", ts80s, "h")
         s_bi = summ("burn-in end", bis, "h")
+        if not bis:
+            reasons = sorted({v["burn_in_reason"] for v in per_ch.values()})
+            w(f"      ({reasons[0]})")
+        ext = [v["T80_extrapolated"] for v in per_ch.values()
+               if (v.get("T80_extrapolated") or {}).get("value_h")]
+        s_ext = None
+        if ext:
+            vals = np.array([e["value_h"] for e in ext])
+            lo = min(e["range_h"][0] for e in ext)
+            hi = max(e["range_h"][1] for e in ext)
+            w(f"    T80 EXTRAPOLATED (not reached): median {np.median(vals):.0f} h; "
+              f"model range across channels {lo:.0f}-{hi:.0f} h")
+            s_ext = {"median": round(float(np.median(vals)), 3),
+                     "range_low": lo, "range_high": hi, "n": len(ext)}
 
         hy = hyst["hysteresis_index"]
         w(f"    hysteresis index: median {hy.median():.4f} "
@@ -184,7 +204,14 @@ def main() -> dict:
                   f"[{c['min']:.2f}, {c['max']:.2f}]"
                   + (f", out of band {oob:.2%}" if oob is not None else ""))
 
-        chk = cl.build(meta, per_ch.get(0))
+        cfg = meta["config"]
+        irr = cfg.get("jv_illumination_W_m2") or (
+            meta["conditions"].get("irradiance_W_m2", {}).get("mean")
+            if isos.get(meta["protocol"]["declared"]).light else None)
+        summary = cl.summarise(per_ch, perf, hyst,
+                               area_cm2=cfg.get("device_active_area_cm2"),
+                               irradiance_W_m2=irr)
+        chk = cl.build(meta, summary=summary)
         comp = cl.completeness(chk)
         w(f"    checklist: {comp['fields_filled']}/{comp['fields_total']} fields "
           f"auto-filled ({comp['completeness_pct']} %); "
@@ -203,6 +230,7 @@ def main() -> dict:
             "T80_h": s_t80,
             "Ts80_h": s_ts80,
             "burn_in_h": s_bi,
+            "T80_extrapolated_h": s_ext,
             "hysteresis_index_median": round(float(hy.median()), 5),
             "checklist_completeness_pct": comp["completeness_pct"],
             "checklist_missing_fields": comp["missing_fields"],
@@ -214,21 +242,23 @@ def main() -> dict:
     # ------------------------------------------------------- spot checks --
     w("")
     w("-" * 74)
-    w("4. NAMED SPOT CHECKS (author-confirmed by hand; see "
-      "docs/VERIFICATION_RECORD.md)")
+    w("4. NAMED SPOT CHECKS (confirmed by hand by the author for v1.0.0 -- see "
+      "docs/VERIFICATION_RECORD.md; rerun here, not re-confirmed)")
     w("-" * 74)
     a = stats["runs"]["runA_isos_l3_in_tolerance"]
     b = stats["runs"]["runB_isos_l3_chamber_drift"]
     spots = [
         ("S1", "Run A holds ISOS-L-3; run B is downgraded to ISOS-L-2 "
-               "solely because mean RH left the 50+/-10 % band",
-         b["achieved_protocol"] == "ISOS-L-2" and a["conformant"]),
+               "solely because of humidity (mean and excursions outside 50+/-10 %)",
+         b["achieved_protocol"] == "ISOS-L-2" and a["conformant"]
+         and all("humidity" in f.lower() for f in b["failures"])),
         ("S2", "Paired on identical devices: every channel lasts at least as "
                "long under the drifted (drier) chamber than under the "
                f"in-tolerance one (median A {_fmt(a)} h vs B {_fmt(b)} h)",
          _diverged(a, b)),
-        ("S3", "Every channel shows a burn-in shorter than its T80",
-         all((v["burn_in_h"] or 0) < (v["T80"]["value_h"] or 1e9)
+        ("S3", "Every channel shows a fitted burn-in, ending before its T80",
+         all(v["burn_in_h"] is not None
+             and v["burn_in_h"] < (v["T80"]["value_h"] or 1e9)
              for v in a["per_channel_metrics"].values())),
         ("S4", "Reverse-scan Pmax exceeds forward-scan Pmax "
                "(positive hysteresis index), as the ion-lag model intends",
@@ -244,7 +274,7 @@ def main() -> dict:
     w(f"T80 median, run A: {a['T80_h']['median'] if a['T80_h'] else 'not reached'} h; "
       f"run B: {b['T80_h']['median'] if b['T80_h'] else 'not reached'} h")
     w("")
-    w("END OF QA REPORT -- v1.0.0")
+    w(f"END OF QA REPORT -- v{version}")
 
     (OUT / "qa_report.txt").write_text("\n".join(lines) + "\n")
     PAPER.mkdir(exist_ok=True)
