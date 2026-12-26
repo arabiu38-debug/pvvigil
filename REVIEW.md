@@ -1,8 +1,9 @@
 # pvvigil v1.0.0 — review
 
 Reviewed 2026-12-25 against the working tree in `pvvigil/`. The Python and
-SPICE sources match the `pvvigil-v1.0.0.tar.gz` release. Nothing in the
-project was changed. Every rerun happened in a scratch copy.
+SPICE sources match the `pvvigil-v1.0.0.tar.gz` release. The original review
+changed nothing in the project and ran every rerun in a scratch copy. The
+fixes came afterwards, on this branch (see Status).
 
 ## Status (branch `fix/review-findings`, 2026-12-25)
 
