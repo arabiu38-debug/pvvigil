@@ -25,6 +25,7 @@ Writes hardware/spice/frontend_validation.json. Idempotent.
 """
 import json
 import pathlib
+import shutil
 import subprocess
 
 import numpy as np
@@ -41,6 +42,13 @@ OUTPUTS = ("out_dc.txt", "out_tran.txt")
 
 
 def run_spice() -> None:
+    # Check first: the outputs below are deleted before the run, and a
+    # machine without ngspice must not lose the shipped copies.
+    if shutil.which("ngspice") is None:
+        raise RuntimeError(
+            "ngspice is not on the PATH. Install it (e.g. apt install ngspice) "
+            "to re-run the front-end validation; the shipped outputs are unchanged."
+        )
     for name in OUTPUTS:
         (SPICE / name).unlink(missing_ok=True)
     proc = subprocess.run(

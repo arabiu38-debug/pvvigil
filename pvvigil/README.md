@@ -67,7 +67,7 @@ python code/02_run_demo.py            # simulated ISOS campaign (~6 s)
 python code/03_qa.py                  # QA report and stats.json
 python code/04_figures.py             # figures
 npm install docx && node code/05_report.js   # technical report
-python -m pytest tests/ -q            # 57 tests
+python -m pytest tests/ -q            # 58 tests
 ```
 
 Running a protocol against the simulated backend:

@@ -589,6 +589,24 @@ def test_spice_validation_fails_when_ngspice_writes_nothing(tmp_path, monkeypatc
     spice = tmp_path / "spice"
     shutil.copytree(ROOT / "hardware" / "spice", spice)
     monkeypatch.setattr(mod, "SPICE", spice)
+    monkeypatch.setattr(shutil, "which", lambda name: "/usr/bin/" + name)
     monkeypatch.setattr(subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 0, "", ""))
     with pytest.raises(RuntimeError, match="without writing"):
         mod.main()
+
+
+def test_spice_validation_keeps_outputs_when_ngspice_missing(tmp_path, monkeypatch):
+    import importlib.util
+    import shutil
+    spec = importlib.util.spec_from_file_location(
+        "validate_frontend", ROOT / "code" / "01_validate_frontend.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    spice = tmp_path / "spice"
+    shutil.copytree(ROOT / "hardware" / "spice", spice)
+    monkeypatch.setattr(mod, "SPICE", spice)
+    monkeypatch.setattr(shutil, "which", lambda name: None)
+    with pytest.raises(RuntimeError, match="not on the PATH"):
+        mod.main()
+    for name in mod.OUTPUTS:
+        assert (spice / name).exists()

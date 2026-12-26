@@ -51,8 +51,9 @@ version.
 
 ### SPICE validation (`hardware/spice/`, `code/01_validate_frontend.py`)
 
-- **R10.** The deck writes to relative paths. The script deletes old outputs
-  first and fails if ngspice does not write new ones.
+- **R10.** The deck writes to relative paths. The script stops before
+  touching anything if ngspice is not installed. Otherwise it deletes the old
+  outputs first and fails if ngspice does not write new ones.
 - **R11.** Device current is measured at the 1 Ω shunt. The error amplifier
   is limited to its −5 V and +18 V rails.
 - **Result: C4 now fails.** The output stage limits the device current at
@@ -84,7 +85,7 @@ version.
   - The docs no longer claim that a schematic ships.
 - The version is read from `pvvigil.__version__` in the QA report and the
   docx.
-- There are 25 new regression tests, 57 in all.
+- There are 26 new regression tests, 58 in all.
 
 ### Still open (needs the author)
 

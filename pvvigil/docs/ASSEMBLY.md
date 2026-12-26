@@ -104,7 +104,7 @@ Populate channel 0 only: U10, Q1–Q4, U11–U13, R1–R9, J1.
 
 ## Stage 7 — End-to-end
 
-19. Run the test suite: `python -m pytest tests/ -q` — all 57 tests must pass.
+19. Run the test suite: `python -m pytest tests/ -q` — all 58 tests must pass.
 20. Run a one-hour ISOS-L-1 on dummy loads and confirm the logger writes all
     three files and a conformance verdict.
 21. Proceed to `docs/CALIBRATION.md`. **The instrument is not usable for

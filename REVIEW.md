@@ -7,8 +7,8 @@ fixes came afterwards, on this branch (see Status).
 
 ## Status (branch `fix/review-findings`, 2026-12-25)
 
-The fixes are on this branch, with regression tests: 57 tests in all, every
-one passing. The 25 new ones fail on v1.0.0. See `pvvigil/CHANGELOG.md`. The
+The fixes are on this branch, with regression tests: 58 tests in all, every
+one passing. The 26 new ones fail on v1.0.0. See `pvvigil/CHANGELOG.md`. The
 author has not verified these fixes.
 
 | Finding | Status |
