@@ -1,24 +1,24 @@
 # ISOS reporting checklist -- runB_isos_l3_chamber_drift
 
-**Fields supplied:** 16 of 32 (50.0 %)
+**Fields supplied:** 22 of 32 (68.8 %)
 
 | Field | Value |
 | --- | --- |
 | `achieved_protocol` | ISOS-L-2 |
 | `atmosphere` | NOT_SUPPLIED |
 | `bias_condition` | mppt |
-| `burn_in_h` | 24.0 |
+| `burn_in_h` | 67.568 |
 | `conformant` | False |
 | `data_origin` | SIMULATED - not a measurement |
 | `declared_protocol` | ISOS-L-3 |
-| `device_active_area_cm2` | NOT_SUPPLIED |
+| `device_active_area_cm2` | 11.0 |
 | `device_architecture` | NOT_SUPPLIED |
 | `encapsulation` | NOT_SUPPLIED |
-| `hysteresis_index` | NOT_SUPPLIED |
-| `initial_ff` | NOT_SUPPLIED |
+| `hysteresis_index` | 0.007 |
+| `initial_ff` | None |
 | `initial_jsc_mA_cm2` | NOT_SUPPLIED |
-| `initial_pce_pct` | NOT_SUPPLIED |
-| `initial_voc_V` | NOT_SUPPLIED |
+| `initial_pce_pct` | 19.3851 |
+| `initial_voc_V` | None |
 | `jv_dwell_s` | 0.05 |
 | `jv_scan_directions` | ["forward", "reverse"] |
 | `jv_scan_rate_V_per_s` | 1.0 |
@@ -29,28 +29,22 @@
 | `n_devices` | 8 |
 | `n_subcells` | NOT_SUPPLIED |
 | `preconditioning` | none |
-| `reporting_statistic` | NOT_SUPPLIED |
+| `reporting_statistic` | median across 8 channels |
 | `spectral_match` | NOT_SUPPLIED |
 | `substrate` | NOT_SUPPLIED |
-| `t80_h` | 488.541 |
+| `t80_h` | 528.461 |
 | `temperature_measurement_location` | NOT_SUPPLIED |
-| `ts80_h` | 781.932 |
+| `ts80_h` | 957.463 (median of the 5 of 8 channels that reached it) |
 | `uv_content` | NOT_SUPPLIED |
 
 ## Fields the operator must still supply
 
 - `atmosphere`
-- `device_active_area_cm2`
 - `device_architecture`
 - `encapsulation`
-- `hysteresis_index`
-- `initial_ff`
 - `initial_jsc_mA_cm2`
-- `initial_pce_pct`
-- `initial_voc_V`
 - `light_source`
 - `n_subcells`
-- `reporting_statistic`
 - `spectral_match`
 - `substrate`
 - `temperature_measurement_location`

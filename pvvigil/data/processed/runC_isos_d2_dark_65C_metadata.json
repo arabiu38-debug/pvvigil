@@ -1,7 +1,7 @@
 {
   "schema_version": "pvvigil-run-1.0",
   "run_id": "runC_isos_d2_dark_65C",
-  "started_utc": "2026-09-03T12:40:36+00:00",
+  "started_utc": "2026-12-26T01:11:57+00:00",
   "backend": "SimulatedHAL (NO HARDWARE -- all values are modelled)",
   "simulated": true,
   "config": {
@@ -24,6 +24,8 @@
     ],
     "fixed_bias_V": 0.0,
     "jv_illumination_W_m2": 1000.0,
+    "temperature_setpoint_C": null,
+    "oc_step_V": 0.05,
     "channels": [
       0,
       1,
@@ -62,13 +64,15 @@
     },
     "operator": "A. Rabiu",
     "device_description": "SIMULATED 11 cm2 p-i-n minimodule, 7 sub-cells in series (model only; not a fabricated device)",
+    "device_active_area_cm2": 11.0,
     "notes": ""
   },
   "protocol": {
     "declared": "ISOS-D-2",
     "description": "Dark storage at elevated temperature (oven).",
     "level": 2,
-    "family": "D"
+    "family": "D",
+    "temperature_setpoint_C": 65.0
   },
   "preflight": {
     "declared_protocol": "ISOS-D-2",
@@ -77,31 +81,47 @@
     "failures": [],
     "warnings": []
   },
+  "timing": {
+    "n_samples": 2401,
+    "n_slots_missed": 0,
+    "max_sample_gap_s": 900.0,
+    "clock": "simulated",
+    "sample_interval_s": 900.0,
+    "elapsed_s": 2160203.6
+  },
   "conditions": {
     "temperature_device_C": {
-      "mean": 65.0,
-      "min": 64.27,
-      "max": 65.672,
+      "mean": 65.002,
+      "min": 64.292,
+      "max": 65.776,
       "n": 2401,
+      "frac_out_of_band_by_setpoint": {
+        "65+/-2": 0.0,
+        "85+/-2": 1.0
+      },
       "frac_out_of_band": 0.0
     },
     "temperature_ambient_C": {
-      "mean": 24.005,
-      "min": 23.226,
-      "max": 24.694,
+      "mean": 24.002,
+      "min": 23.294,
+      "max": 24.678,
       "n": 2401
     },
     "relative_humidity_pct": {
-      "mean": 38.012,
-      "min": 35.882,
-      "max": 40.353,
-      "n": 2401
+      "mean": 37.994,
+      "min": 35.68,
+      "max": 39.946,
+      "n": 2401,
+      "frac_out_of_band_by_setpoint": {
+        "85+/-5": 1.0
+      }
     },
     "irradiance_W_m2": {
       "mean": 0.0,
       "min": 0.0,
       "max": 0.0,
-      "n": 2401
+      "n": 2401,
+      "frac_lit": 0.0
     },
     "max_jv_interval_s": 86400.0
   },
@@ -114,7 +134,7 @@
   },
   "reporting_checklist": {
     "device_architecture": "NOT_SUPPLIED",
-    "device_active_area_cm2": "NOT_SUPPLIED",
+    "device_active_area_cm2": 11.0,
     "n_subcells": "NOT_SUPPLIED",
     "encapsulation": "NOT_SUPPLIED",
     "substrate": "NOT_SUPPLIED",
