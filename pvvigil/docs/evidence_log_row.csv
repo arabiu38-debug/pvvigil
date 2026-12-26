@@ -1,0 +1,3 @@
+date,artifact_or_event,type,venue_or_host,link_or_doi,status,metrics_snapshot,files_saved,notes
+2026-09-03,pvvigil v1.0.0 author verification,milestone,internal,,complete,,docs/VERIFICATION_RECORD.md,"Author review completed; package approved for release"
+2026-09-03,pvvigil v1.0.0 package,software,pending deposit,,ready to publish,"32 tests; 18 protocols; 96.38 USD/channel",,"Awaiting GitHub account selection and author credentials; see docs/PUBLISH_GUIDE.md"

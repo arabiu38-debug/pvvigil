@@ -1,0 +1,84 @@
+==========================================================================
+pvvigil QA REPORT  --  v1.0.1.dev0
+==========================================================================
+ALL DEVICE DATA IN THIS REPORT IS SIMULATED. The pvvigil HAT does not
+exist yet. No value below is a measurement of a physical device.
+
+--------------------------------------------------------------------------
+1. ANALOG FRONT END (ngspice, hardware/spice/channel_frontend.cir)
+--------------------------------------------------------------------------
+  [PASS] C1 amplifier sinks photocurrent (quadrant IV)    max sink 32.8 mA
+  [PASS] C2 shunt burden within INA input range           0.123 V vs 2.5 V limit
+  [PASS] C3 settling faster than the J-V dwell            223.92 us vs 50 ms dwell
+  [FAIL] C4 compliance clamp above envelope, below damage clamps at 123 mA (envelope 200 mA)
+  Device current measured the 1 ohm current-sense shunt; error amplifier modelled as 1e5 gain, output limited to the -5/+18 V rails, 1 kohm output impedance
+  Kelvin sensing removes 15.9 mV of lead error at MPP
+  (a two-wire design would carry that error into every Voc reading)
+
+--------------------------------------------------------------------------
+2. PROTOCOL REGISTRY
+--------------------------------------------------------------------------
+  18 protocols across 6 families: D (3), L (3), LC (3), O (3), T (3), V (3)
+
+--------------------------------------------------------------------------
+3. RUNS
+--------------------------------------------------------------------------
+
+  RUN runA_isos_l3_in_tolerance
+    declared ISOS-L-3 -> achieved ISOS-L-3 (conformant=True)
+    rows: timeseries 32,008 (8 channels), J-V 131,328
+    J-V sweeps: 48 per channel, both directions
+    sanity: |V|>16.5 V: 0   |I|>300 mA: 0   NaNs: 0
+    initial PCE: median 19.4 % (range 18.9-20.6, n=8/8)
+    T80: median 520.3 h (range 456.1-857.1, n=8/8)
+    Ts80: median 929.0 h (range 841.4-976.0, n=6/8)
+    burn-in end: median 66.6 h (range 62.7-107.5, n=8/8)
+    hysteresis index: median 0.0032 (range 0.0029 to 0.0070)
+    temperature_device_C: mean 65.00 [64.11, 65.83], out of band 0.00%
+    relative_humidity_pct: mean 49.99 [46.36, 53.24], out of band 0.00%
+    checklist: 22/32 fields auto-filled (68.8 %); 10 need the operator
+
+  RUN runB_isos_l3_chamber_drift
+    declared ISOS-L-3 -> achieved ISOS-L-2 (conformant=False)
+      FAIL  Mean relative humidity 39.0% is outside 50 +/- 10%.
+      FAIL  Relative humidity outside band for 47.9% of the run (threshold 5%).
+      warn  Device temperature outside band for 3.1% of the run.
+    rows: timeseries 32,008 (8 channels), J-V 131,328
+    J-V sweeps: 48 per channel, both directions
+    sanity: |V|>16.5 V: 0   |I|>300 mA: 0   NaNs: 0
+    initial PCE: median 19.4 % (range 18.9-20.6, n=8/8)
+    T80: median 528.5 h (range 459.5-891.7, n=8/8)
+    Ts80: median 957.5 h (range 869.5-967.5, n=5/8)
+    burn-in end: median 67.6 h (range 62.7-110.7, n=8/8)
+    hysteresis index: median 0.0032 (range 0.0029 to 0.0070)
+    temperature_device_C: mean 65.50 [64.11, 67.59], out of band 3.15%
+    relative_humidity_pct: mean 38.96 [17.36, 51.98], out of band 47.86%
+    checklist: 22/32 fields auto-filled (68.8 %); 10 need the operator
+
+  RUN runC_isos_d2_dark_65C
+    declared ISOS-D-2 -> achieved ISOS-D-2 (conformant=True)
+    rows: timeseries 19,208 (8 channels), J-V 87,552
+    J-V sweeps: 32 per channel, both directions
+    sanity: |V|>16.5 V: 0   |I|>300 mA: 0   NaNs: 0
+    initial PCE: median 19.4 % (range 18.5-20.6, n=8/8)
+    T80: not reached in any channel within the run
+    Ts80: not reached in any channel within the run
+    burn-in end: median 200.7 h (range 189.8-200.7, n=8/8)
+    T80 EXTRAPOLATED (not reached): median 1735 h; model range across channels 1411-4726 h
+    hysteresis index: median 0.0070 (range 0.0069 to 0.0070)
+    temperature_device_C: mean 65.00 [64.29, 65.78], out of band 0.00%
+    relative_humidity_pct: mean 37.99 [35.68, 39.95]
+    checklist: 23/30 fields auto-filled (76.7 %); 7 need the operator
+
+--------------------------------------------------------------------------
+4. NAMED SPOT CHECKS (confirmed by hand by the author for v1.0.0 -- see docs/VERIFICATION_RECORD.md; rerun here, not re-confirmed)
+--------------------------------------------------------------------------
+  [PASS] S1: Run A holds ISOS-L-3; run B is downgraded to ISOS-L-2 solely because of humidity (mean and excursions outside 50+/-10 %)
+  [PASS] S2: Paired on identical devices: every channel lasts at least as long under the drifted (drier) chamber than under the in-tolerance one (median A 520 h vs B 528 h)
+  [PASS] S3: Every channel shows a fitted burn-in, ending before its T80
+  [PASS] S4: Reverse-scan Pmax exceeds forward-scan Pmax (positive hysteresis index), as the ion-lag model intends
+  [PASS] S5: Run C is characterised under the lamp, so its dark-storage lifetime metrics are computable rather than divide-by-zero
+
+T80 median, run A: 520.313 h; run B: 528.461 h
+
+END OF QA REPORT -- v1.0.1.dev0

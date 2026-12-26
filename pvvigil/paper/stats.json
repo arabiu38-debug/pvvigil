@@ -1,0 +1,995 @@
+{
+  "runs": {
+    "runA_isos_l3_in_tolerance": {
+      "declared_protocol": "ISOS-L-3",
+      "achieved_protocol": "ISOS-L-3",
+      "conformant": true,
+      "failures": [],
+      "n_timeseries_rows": 32008,
+      "n_jv_rows": 131328,
+      "n_channels": 8,
+      "duration_h": 984.03325,
+      "initial_pce_pct": {
+        "median": 19.387,
+        "min": 18.888,
+        "max": 20.627,
+        "n": 8,
+        "n_channels": 8
+      },
+      "T80_h": {
+        "median": 520.313,
+        "min": 456.057,
+        "max": 857.106,
+        "n": 8,
+        "n_channels": 8
+      },
+      "Ts80_h": {
+        "median": 928.987,
+        "min": 841.371,
+        "max": 976.043,
+        "n": 6,
+        "n_channels": 8
+      },
+      "burn_in_h": {
+        "median": 66.558,
+        "min": 62.691,
+        "max": 107.451,
+        "n": 8,
+        "n_channels": 8
+      },
+      "T80_extrapolated_h": null,
+      "hysteresis_index_median": 0.0032,
+      "checklist_completeness_pct": 68.8,
+      "checklist_missing_fields": [
+        "atmosphere",
+        "device_architecture",
+        "encapsulation",
+        "initial_jsc_mA_cm2",
+        "light_source",
+        "n_subcells",
+        "spectral_match",
+        "substrate",
+        "temperature_measurement_location",
+        "uv_content"
+      ],
+      "per_channel_metrics": {
+        "0": {
+          "initial_performance": 0.20835904,
+          "T80": {
+            "value_h": 493.362,
+            "definition": "time to 80 % of the initial value",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "burn_in_h": 64.593,
+          "burn_in_reason": "ok",
+          "post_burn_in_peak": 0.18798421,
+          "Ts80": {
+            "value_h": 931.095,
+            "definition": "time to 80 % of the post-burn-in peak, measured from the start of the run",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "T80_extrapolated": {
+            "value_h": null,
+            "definition": "extrapolated T80",
+            "extrapolated": true,
+            "model": null,
+            "reason": "not needed; T80 was reached within the run",
+            "range_h": null
+          },
+          "final_fraction_of_initial": 0.71335,
+          "duration_h": 984.0
+        },
+        "1": {
+          "initial_performance": 0.22126518,
+          "T80": {
+            "value_h": 463.828,
+            "definition": "time to 80 % of the initial value",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "burn_in_h": 66.556,
+          "burn_in_reason": "ok",
+          "post_burn_in_peak": 0.20040079,
+          "Ts80": {
+            "value_h": 841.371,
+            "definition": "time to 80 % of the post-burn-in peak, measured from the start of the run",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "T80_extrapolated": {
+            "value_h": null,
+            "definition": "extrapolated T80",
+            "extrapolated": true,
+            "model": null,
+            "reason": "not needed; T80 was reached within the run",
+            "range_h": null
+          },
+          "final_fraction_of_initial": 0.69957,
+          "duration_h": 984.005
+        },
+        "2": {
+          "initial_performance": 0.21991363,
+          "T80": {
+            "value_h": 516.662,
+            "definition": "time to 80 % of the initial value",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "burn_in_h": 70.663,
+          "burn_in_reason": "ok",
+          "post_burn_in_peak": 0.20140963,
+          "Ts80": {
+            "value_h": 863.06,
+            "definition": "time to 80 % of the post-burn-in peak, measured from the start of the run",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "T80_extrapolated": {
+            "value_h": null,
+            "definition": "extrapolated T80",
+            "extrapolated": true,
+            "model": null,
+            "reason": "not needed; T80 was reached within the run",
+            "range_h": null
+          },
+          "final_fraction_of_initial": 0.71172,
+          "duration_h": 984.01
+        },
+        "3": {
+          "initial_performance": 0.21277664,
+          "T80": {
+            "value_h": 523.965,
+            "definition": "time to 80 % of the initial value",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "burn_in_h": 66.557,
+          "burn_in_reason": "ok",
+          "post_burn_in_peak": 0.19328,
+          "Ts80": {
+            "value_h": 936.312,
+            "definition": "time to 80 % of the post-burn-in peak, measured from the start of the run",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "T80_extrapolated": {
+            "value_h": null,
+            "definition": "extrapolated T80",
+            "extrapolated": true,
+            "model": null,
+            "reason": "not needed; T80 was reached within the run",
+            "range_h": null
+          },
+          "final_fraction_of_initial": 0.71908,
+          "duration_h": 984.014
+        },
+        "4": {
+          "initial_performance": 0.21373817,
+          "T80": {
+            "value_h": 703.182,
+            "definition": "time to 80 % of the initial value",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "burn_in_h": 107.451,
+          "burn_in_reason": "ok",
+          "post_burn_in_peak": 0.20044281,
+          "Ts80": {
+            "value_h": 976.043,
+            "definition": "time to 80 % of the post-burn-in peak, measured from the start of the run",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "T80_extrapolated": {
+            "value_h": null,
+            "definition": "extrapolated T80",
+            "extrapolated": true,
+            "model": null,
+            "reason": "not needed; T80 was reached within the run",
+            "range_h": null
+          },
+          "final_fraction_of_initial": 0.74886,
+          "duration_h": 984.019
+        },
+        "5": {
+          "initial_performance": 0.20776624,
+          "T80": {
+            "value_h": 589.288,
+            "definition": "time to 80 % of the initial value",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "burn_in_h": 66.558,
+          "burn_in_reason": "ok",
+          "post_burn_in_peak": 0.19011468,
+          "Ts80": {
+            "value_h": null,
+            "definition": "time to 80 % of the post-burn-in peak, measured from the start of the run",
+            "extrapolated": false,
+            "model": null,
+            "reason": "run ended with 80.3% of the post-burn-in peak",
+            "range_h": null
+          },
+          "T80_extrapolated": {
+            "value_h": null,
+            "definition": "extrapolated T80",
+            "extrapolated": true,
+            "model": null,
+            "reason": "not needed; T80 was reached within the run",
+            "range_h": null
+          },
+          "final_fraction_of_initial": 0.7346,
+          "duration_h": 984.024
+        },
+        "6": {
+          "initial_performance": 0.22689656,
+          "T80": {
+            "value_h": 857.106,
+            "definition": "time to 80 % of the initial value",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "burn_in_h": 79.654,
+          "burn_in_reason": "ok",
+          "post_burn_in_peak": 0.21404811,
+          "Ts80": {
+            "value_h": null,
+            "definition": "time to 80 % of the post-burn-in peak, measured from the start of the run",
+            "extrapolated": false,
+            "model": null,
+            "reason": "run ended with 82.8% of the post-burn-in peak",
+            "range_h": null
+          },
+          "T80_extrapolated": {
+            "value_h": null,
+            "definition": "extrapolated T80",
+            "extrapolated": true,
+            "model": null,
+            "reason": "not needed; T80 was reached within the run",
+            "range_h": null
+          },
+          "final_fraction_of_initial": 0.78123,
+          "duration_h": 984.029
+        },
+        "7": {
+          "initial_performance": 0.20885653,
+          "T80": {
+            "value_h": 456.057,
+            "definition": "time to 80 % of the initial value",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "burn_in_h": 62.691,
+          "burn_in_reason": "ok",
+          "post_burn_in_peak": 0.18678034,
+          "Ts80": {
+            "value_h": 926.88,
+            "definition": "time to 80 % of the post-burn-in peak, measured from the start of the run",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "T80_extrapolated": {
+            "value_h": null,
+            "definition": "extrapolated T80",
+            "extrapolated": true,
+            "model": null,
+            "reason": "not needed; T80 was reached within the run",
+            "range_h": null
+          },
+          "final_fraction_of_initial": 0.70645,
+          "duration_h": 984.033
+        }
+      }
+    },
+    "runB_isos_l3_chamber_drift": {
+      "declared_protocol": "ISOS-L-3",
+      "achieved_protocol": "ISOS-L-2",
+      "conformant": false,
+      "failures": [
+        "Mean relative humidity 39.0% is outside 50 +/- 10%.",
+        "Relative humidity outside band for 47.9% of the run (threshold 5%)."
+      ],
+      "n_timeseries_rows": 32008,
+      "n_jv_rows": 131328,
+      "n_channels": 8,
+      "duration_h": 984.03325,
+      "initial_pce_pct": {
+        "median": 19.387,
+        "min": 18.888,
+        "max": 20.627,
+        "n": 8,
+        "n_channels": 8
+      },
+      "T80_h": {
+        "median": 528.461,
+        "min": 459.477,
+        "max": 891.672,
+        "n": 8,
+        "n_channels": 8
+      },
+      "Ts80_h": {
+        "median": 957.463,
+        "min": 869.544,
+        "max": 967.462,
+        "n": 5,
+        "n_channels": 8
+      },
+      "burn_in_h": {
+        "median": 67.568,
+        "min": 62.691,
+        "max": 110.716,
+        "n": 8,
+        "n_channels": 8
+      },
+      "T80_extrapolated_h": null,
+      "hysteresis_index_median": 0.0032,
+      "checklist_completeness_pct": 68.8,
+      "checklist_missing_fields": [
+        "atmosphere",
+        "device_architecture",
+        "encapsulation",
+        "initial_jsc_mA_cm2",
+        "light_source",
+        "n_subcells",
+        "spectral_match",
+        "substrate",
+        "temperature_measurement_location",
+        "uv_content"
+      ],
+      "per_channel_metrics": {
+        "0": {
+          "initial_performance": 0.20835904,
+          "T80": {
+            "value_h": 498.732,
+            "definition": "time to 80 % of the initial value",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "burn_in_h": 64.593,
+          "burn_in_reason": "ok",
+          "post_burn_in_peak": 0.18798433,
+          "Ts80": {
+            "value_h": 961.97,
+            "definition": "time to 80 % of the post-burn-in peak, measured from the start of the run",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "T80_extrapolated": {
+            "value_h": null,
+            "definition": "extrapolated T80",
+            "extrapolated": true,
+            "model": null,
+            "reason": "not needed; T80 was reached within the run",
+            "range_h": null
+          },
+          "final_fraction_of_initial": 0.71822,
+          "duration_h": 984.0
+        },
+        "1": {
+          "initial_performance": 0.22126518,
+          "T80": {
+            "value_h": 467.615,
+            "definition": "time to 80 % of the initial value",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "burn_in_h": 68.578,
+          "burn_in_reason": "ok",
+          "post_burn_in_peak": 0.20040092,
+          "Ts80": {
+            "value_h": 869.544,
+            "definition": "time to 80 % of the post-burn-in peak, measured from the start of the run",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "T80_extrapolated": {
+            "value_h": null,
+            "definition": "extrapolated T80",
+            "extrapolated": true,
+            "model": null,
+            "reason": "not needed; T80 was reached within the run",
+            "range_h": null
+          },
+          "final_fraction_of_initial": 0.70441,
+          "duration_h": 984.005
+        },
+        "2": {
+          "initial_performance": 0.21991363,
+          "T80": {
+            "value_h": 524.392,
+            "definition": "time to 80 % of the initial value",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "burn_in_h": 70.663,
+          "burn_in_reason": "ok",
+          "post_burn_in_peak": 0.20140976,
+          "Ts80": {
+            "value_h": 891.847,
+            "definition": "time to 80 % of the post-burn-in peak, measured from the start of the run",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "T80_extrapolated": {
+            "value_h": null,
+            "definition": "extrapolated T80",
+            "extrapolated": true,
+            "model": null,
+            "reason": "not needed; T80 was reached within the run",
+            "range_h": null
+          },
+          "final_fraction_of_initial": 0.71662,
+          "duration_h": 984.01
+        },
+        "3": {
+          "initial_performance": 0.21277664,
+          "T80": {
+            "value_h": 532.53,
+            "definition": "time to 80 % of the initial value",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "burn_in_h": 66.557,
+          "burn_in_reason": "ok",
+          "post_burn_in_peak": 0.19328012,
+          "Ts80": {
+            "value_h": 967.462,
+            "definition": "time to 80 % of the post-burn-in peak, measured from the start of the run",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "T80_extrapolated": {
+            "value_h": null,
+            "definition": "extrapolated T80",
+            "extrapolated": true,
+            "model": null,
+            "reason": "not needed; T80 was reached within the run",
+            "range_h": null
+          },
+          "final_fraction_of_initial": 0.724,
+          "duration_h": 984.014
+        },
+        "4": {
+          "initial_performance": 0.21373817,
+          "T80": {
+            "value_h": 726.757,
+            "definition": "time to 80 % of the initial value",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "burn_in_h": 110.716,
+          "burn_in_reason": "ok",
+          "post_burn_in_peak": 0.20044297,
+          "Ts80": {
+            "value_h": null,
+            "definition": "time to 80 % of the post-burn-in peak, measured from the start of the run",
+            "extrapolated": false,
+            "model": null,
+            "reason": "run ended with 80.4% of the post-burn-in peak",
+            "range_h": null
+          },
+          "T80_extrapolated": {
+            "value_h": null,
+            "definition": "extrapolated T80",
+            "extrapolated": true,
+            "model": null,
+            "reason": "not needed; T80 was reached within the run",
+            "range_h": null
+          },
+          "final_fraction_of_initial": 0.75399,
+          "duration_h": 984.019
+        },
+        "5": {
+          "initial_performance": 0.20776624,
+          "T80": {
+            "value_h": 604.924,
+            "definition": "time to 80 % of the initial value",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "burn_in_h": 66.558,
+          "burn_in_reason": "ok",
+          "post_burn_in_peak": 0.19011479,
+          "Ts80": {
+            "value_h": null,
+            "definition": "time to 80 % of the post-burn-in peak, measured from the start of the run",
+            "extrapolated": false,
+            "model": null,
+            "reason": "run ended with 80.8% of the post-burn-in peak",
+            "range_h": null
+          },
+          "T80_extrapolated": {
+            "value_h": null,
+            "definition": "extrapolated T80",
+            "extrapolated": true,
+            "model": null,
+            "reason": "not needed; T80 was reached within the run",
+            "range_h": null
+          },
+          "final_fraction_of_initial": 0.73956,
+          "duration_h": 984.024
+        },
+        "6": {
+          "initial_performance": 0.22689656,
+          "T80": {
+            "value_h": 891.672,
+            "definition": "time to 80 % of the initial value",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "burn_in_h": 82.075,
+          "burn_in_reason": "ok",
+          "post_burn_in_peak": 0.21404855,
+          "Ts80": {
+            "value_h": null,
+            "definition": "time to 80 % of the post-burn-in peak, measured from the start of the run",
+            "extrapolated": false,
+            "model": null,
+            "reason": "run ended with 83.4% of the post-burn-in peak",
+            "range_h": null
+          },
+          "T80_extrapolated": {
+            "value_h": null,
+            "definition": "extrapolated T80",
+            "extrapolated": true,
+            "model": null,
+            "reason": "not needed; T80 was reached within the run",
+            "range_h": null
+          },
+          "final_fraction_of_initial": 0.78645,
+          "duration_h": 984.029
+        },
+        "7": {
+          "initial_performance": 0.20885653,
+          "T80": {
+            "value_h": 459.477,
+            "definition": "time to 80 % of the initial value",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "burn_in_h": 62.691,
+          "burn_in_reason": "ok",
+          "post_burn_in_peak": 0.18678047,
+          "Ts80": {
+            "value_h": 957.463,
+            "definition": "time to 80 % of the post-burn-in peak, measured from the start of the run",
+            "extrapolated": false,
+            "model": null,
+            "reason": null,
+            "range_h": null
+          },
+          "T80_extrapolated": {
+            "value_h": null,
+            "definition": "extrapolated T80",
+            "extrapolated": true,
+            "model": null,
+            "reason": "not needed; T80 was reached within the run",
+            "range_h": null
+          },
+          "final_fraction_of_initial": 0.71118,
+          "duration_h": 984.033
+        }
+      }
+    },
+    "runC_isos_d2_dark_65C": {
+      "declared_protocol": "ISOS-D-2",
+      "achieved_protocol": "ISOS-D-2",
+      "conformant": true,
+      "failures": [],
+      "n_timeseries_rows": 19208,
+      "n_jv_rows": 87552,
+      "n_channels": 8,
+      "duration_h": 600.03325,
+      "initial_pce_pct": {
+        "median": 19.388,
+        "min": 18.485,
+        "max": 20.627,
+        "n": 8,
+        "n_channels": 8
+      },
+      "T80_h": null,
+      "Ts80_h": null,
+      "burn_in_h": {
+        "median": 200.656,
+        "min": 189.809,
+        "max": 200.676,
+        "n": 8,
+        "n_channels": 8
+      },
+      "T80_extrapolated_h": {
+        "median": 1734.679,
+        "range_low": 1410.6,
+        "range_high": 4725.8,
+        "n": 8
+      },
+      "hysteresis_index_median": 0.00696,
+      "checklist_completeness_pct": 76.7,
+      "checklist_missing_fields": [
+        "atmosphere",
+        "device_architecture",
+        "encapsulation",
+        "initial_jsc_mA_cm2",
+        "n_subcells",
+        "substrate",
+        "temperature_measurement_location"
+      ],
+      "per_channel_metrics": {
+        "0": {
+          "initial_performance": 0.21991955,
+          "T80": {
+            "value_h": null,
+            "definition": "time to 80 % of the initial value",
+            "extrapolated": false,
+            "model": null,
+            "reason": "run ended at 600.0 h with 88.4% of initial remaining",
+            "range_h": null
+          },
+          "burn_in_h": 200.654,
+          "burn_in_reason": "ok",
+          "post_burn_in_peak": 0.20166642,
+          "Ts80": {
+            "value_h": null,
+            "definition": "time to 80 % of the post-burn-in peak, measured from the start of the run",
+            "extrapolated": false,
+            "model": null,
+            "reason": "run ended with 96.4% of the post-burn-in peak",
+            "range_h": null
+          },
+          "T80_extrapolated": {
+            "value_h": 1605.316,
+            "definition": "extrapolated time to 80 % of initial (conservative end of the model range)",
+            "extrapolated": true,
+            "model": "fits to the decay after 201 h: linear 1605 h; stretched exponential A exp(-(t/tau)^beta), tau=63970.6 h, beta=0.525, 2613 h",
+            "reason": "EXTRAPOLATED 2.7x beyond the 600 h measured; the two models span 1605-2613 h. Report as an extrapolation, with the retained fraction at the end of the run.",
+            "range_h": [
+              1605.3,
+              2612.7
+            ]
+          },
+          "final_fraction_of_initial": 0.88437,
+          "duration_h": 600.0
+        },
+        "1": {
+          "initial_performance": 0.21278804,
+          "T80": {
+            "value_h": null,
+            "definition": "time to 80 % of the initial value",
+            "extrapolated": false,
+            "model": null,
+            "reason": "run ended at 600.0 h with 87.9% of initial remaining",
+            "range_h": null
+          },
+          "burn_in_h": 200.657,
+          "burn_in_reason": "ok",
+          "post_burn_in_peak": 0.19350295,
+          "Ts80": {
+            "value_h": null,
+            "definition": "time to 80 % of the post-burn-in peak, measured from the start of the run",
+            "extrapolated": false,
+            "model": null,
+            "reason": "run ended with 96.6% of the post-burn-in peak",
+            "range_h": null
+          },
+          "T80_extrapolated": {
+            "value_h": 1602.964,
+            "definition": "extrapolated time to 80 % of initial (conservative end of the model range)",
+            "extrapolated": true,
+            "model": "fits to the decay after 201 h: linear 1603 h; stretched exponential A exp(-(t/tau)^beta), tau=151992.7 h, beta=0.425, 3029 h",
+            "reason": "EXTRAPOLATED 2.7x beyond the 600 h measured; the two models span 1603-3029 h. Report as an extrapolation, with the retained fraction at the end of the run.",
+            "range_h": [
+              1603.0,
+              3029.3
+            ]
+          },
+          "final_fraction_of_initial": 0.87872,
+          "duration_h": 600.005
+        },
+        "2": {
+          "initial_performance": 0.21373961,
+          "T80": {
+            "value_h": null,
+            "definition": "time to 80 % of the initial value",
+            "extrapolated": false,
+            "model": null,
+            "reason": "run ended at 600.0 h with 92.3% of initial remaining",
+            "range_h": null
+          },
+          "burn_in_h": 189.809,
+          "burn_in_reason": "ok",
+          "post_burn_in_peak": 0.20434801,
+          "Ts80": {
+            "value_h": null,
+            "definition": "time to 80 % of the post-burn-in peak, measured from the start of the run",
+            "extrapolated": false,
+            "model": null,
+            "reason": "run ended with 96.5% of the post-burn-in peak",
+            "range_h": null
+          },
+          "T80_extrapolated": {
+            "value_h": 2107.013,
+            "definition": "extrapolated time to 80 % of initial (conservative end of the model range)",
+            "extrapolated": true,
+            "model": "fits to the decay after 190 h: linear 2107 h; stretched exponential A exp(-(t/tau)^beta), tau=30467.7 h, beta=0.700, 3203 h",
+            "reason": "EXTRAPOLATED 3.5x beyond the 600 h measured; the two models span 2107-3203 h. Report as an extrapolation, with the retained fraction at the end of the run.",
+            "range_h": [
+              2107.0,
+              3203.0
+            ]
+          },
+          "final_fraction_of_initial": 0.92257,
+          "duration_h": 600.01
+        },
+        "3": {
+          "initial_performance": 0.20777706,
+          "T80": {
+            "value_h": null,
+            "definition": "time to 80 % of the initial value",
+            "extrapolated": false,
+            "model": null,
+            "reason": "run ended at 600.0 h with 88.6% of initial remaining",
+            "range_h": null
+          },
+          "burn_in_h": 200.664,
+          "burn_in_reason": "ok",
+          "post_burn_in_peak": 0.19019708,
+          "Ts80": {
+            "value_h": null,
+            "definition": "time to 80 % of the post-burn-in peak, measured from the start of the run",
+            "extrapolated": false,
+            "model": null,
+            "reason": "run ended with 96.8% of the post-burn-in peak",
+            "range_h": null
+          },
+          "T80_extrapolated": {
+            "value_h": 1767.61,
+            "definition": "extrapolated time to 80 % of initial (conservative end of the model range)",
+            "extrapolated": true,
+            "model": "fits to the decay after 201 h: linear 1768 h; stretched exponential A exp(-(t/tau)^beta), tau=220243.6 h, beta=0.400, 3799 h",
+            "reason": "EXTRAPOLATED 2.9x beyond the 600 h measured; the two models span 1768-3800 h. Report as an extrapolation, with the retained fraction at the end of the run.",
+            "range_h": [
+              1767.6,
+              3799.5
+            ]
+          },
+          "final_fraction_of_initial": 0.88642,
+          "duration_h": 600.014
+        },
+        "4": {
+          "initial_performance": 0.22689856,
+          "T80": {
+            "value_h": null,
+            "definition": "time to 80 % of the initial value",
+            "extrapolated": false,
+            "model": null,
+            "reason": "run ended at 600.0 h with 92.3% of initial remaining",
+            "range_h": null
+          },
+          "burn_in_h": 195.165,
+          "burn_in_reason": "ok",
+          "post_burn_in_peak": 0.21523531,
+          "Ts80": {
+            "value_h": null,
+            "definition": "time to 80 % of the post-burn-in peak, measured from the start of the run",
+            "extrapolated": false,
+            "model": null,
+            "reason": "run ended with 97.3% of the post-burn-in peak",
+            "range_h": null
+          },
+          "T80_extrapolated": {
+            "value_h": 2477.055,
+            "definition": "extrapolated time to 80 % of initial (conservative end of the model range)",
+            "extrapolated": true,
+            "model": "fits to the decay after 195 h: linear 2477 h; stretched exponential A exp(-(t/tau)^beta), tau=68051.8 h, beta=0.600, 4726 h",
+            "reason": "EXTRAPOLATED 4.1x beyond the 600 h measured; the two models span 2477-4726 h. Report as an extrapolation, with the retained fraction at the end of the run.",
+            "range_h": [
+              2477.1,
+              4725.8
+            ]
+          },
+          "final_fraction_of_initial": 0.92308,
+          "duration_h": 600.019
+        },
+        "5": {
+          "initial_performance": 0.20887544,
+          "T80": {
+            "value_h": null,
+            "definition": "time to 80 % of the initial value",
+            "extrapolated": false,
+            "model": null,
+            "reason": "run ended at 600.0 h with 86.5% of initial remaining",
+            "range_h": null
+          },
+          "burn_in_h": 200.67,
+          "burn_in_reason": "ok",
+          "post_burn_in_peak": 0.18709347,
+          "Ts80": {
+            "value_h": null,
+            "definition": "time to 80 % of the post-burn-in peak, measured from the start of the run",
+            "extrapolated": false,
+            "model": null,
+            "reason": "run ended with 96.5% of the post-burn-in peak",
+            "range_h": null
+          },
+          "T80_extrapolated": {
+            "value_h": 1410.607,
+            "definition": "extrapolated time to 80 % of initial (conservative end of the model range)",
+            "extrapolated": true,
+            "model": "fits to the decay after 201 h: linear 1411 h; stretched exponential A exp(-(t/tau)^beta), tau=220247.1 h, beta=0.375, 2520 h",
+            "reason": "EXTRAPOLATED 2.4x beyond the 600 h measured; the two models span 1411-2520 h. Report as an extrapolation, with the retained fraction at the end of the run.",
+            "range_h": [
+              1410.6,
+              2520.3
+            ]
+          },
+          "final_fraction_of_initial": 0.8646,
+          "duration_h": 600.024
+        },
+        "6": {
+          "initial_performance": 0.20333651,
+          "T80": {
+            "value_h": null,
+            "definition": "time to 80 % of the initial value",
+            "extrapolated": false,
+            "model": null,
+            "reason": "run ended at 600.0 h with 91.1% of initial remaining",
+            "range_h": null
+          },
+          "burn_in_h": 195.171,
+          "burn_in_reason": "ok",
+          "post_burn_in_peak": 0.19078897,
+          "Ts80": {
+            "value_h": null,
+            "definition": "time to 80 % of the post-burn-in peak, measured from the start of the run",
+            "extrapolated": false,
+            "model": null,
+            "reason": "run ended with 97.1% of the post-burn-in peak",
+            "range_h": null
+          },
+          "T80_extrapolated": {
+            "value_h": 2196.936,
+            "definition": "extrapolated time to 80 % of initial (conservative end of the model range)",
+            "extrapolated": true,
+            "model": "fits to the decay after 195 h: linear 2197 h; stretched exponential A exp(-(t/tau)^beta), tau=60138.9 h, beta=0.600, 3884 h",
+            "reason": "EXTRAPOLATED 3.7x beyond the 600 h measured; the two models span 2197-3884 h. Report as an extrapolation, with the retained fraction at the end of the run.",
+            "range_h": [
+              2196.9,
+              3884.0
+            ]
+          },
+          "final_fraction_of_initial": 0.91118,
+          "duration_h": 600.029
+        },
+        "7": {
+          "initial_performance": 0.21816945,
+          "T80": {
+            "value_h": null,
+            "definition": "time to 80 % of the initial value",
+            "extrapolated": false,
+            "model": null,
+            "reason": "run ended at 600.0 h with 88.0% of initial remaining",
+            "range_h": null
+          },
+          "burn_in_h": 200.676,
+          "burn_in_reason": "ok",
+          "post_burn_in_peak": 0.19831148,
+          "Ts80": {
+            "value_h": null,
+            "definition": "time to 80 % of the post-burn-in peak, measured from the start of the run",
+            "extrapolated": false,
+            "model": null,
+            "reason": "run ended with 96.9% of the post-burn-in peak",
+            "range_h": null
+          },
+          "T80_extrapolated": {
+            "value_h": 1701.748,
+            "definition": "extrapolated time to 80 % of initial (conservative end of the model range)",
+            "extrapolated": true,
+            "model": "fits to the decay after 201 h: linear 1702 h; stretched exponential A exp(-(t/tau)^beta), tau=220250.6 h, beta=0.400, 3469 h",
+            "reason": "EXTRAPOLATED 2.8x beyond the 600 h measured; the two models span 1702-3469 h. Report as an extrapolation, with the retained fraction at the end of the run.",
+            "range_h": [
+              1701.7,
+              3469.2
+            ]
+          },
+          "final_fraction_of_initial": 0.88038,
+          "duration_h": 600.033
+        }
+      }
+    }
+  },
+  "frontend": {
+    "spice_dc_points": 501,
+    "voc_V": 7.1079,
+    "isc_mA": 33.0006,
+    "mpp_V": 6.4229,
+    "mpp_I_mA": 31.7907,
+    "mpp_P_mW": 204.1881,
+    "C1_amplifier_sinks_while_generating": true,
+    "C1_max_sink_mA": 32.798,
+    "C2_max_shunt_burden_V": 0.1233,
+    "C2_within_ina_input_range": true,
+    "C2_ina_input_limit_V": 2.5,
+    "kelvin_sense_error_at_mpp_mV": 0.0,
+    "two_wire_error_at_mpp_mV": 15.8953,
+    "kelvin_improvement_x": 15895340000.0,
+    "C3_settling_to_0p1pct_s": 0.00022391750000000008,
+    "C3_firmware_dwell_s": 0.05,
+    "C3_dwell_margin_x": 223.3,
+    "C3_dwell_sufficient": true,
+    "C4_hardware_clamp_mA": 123.3,
+    "C4_spec_envelope_mA": 200.0,
+    "C4_clamp_above_envelope": false,
+    "C4_clamp_protects_dut": true,
+    "output_stage_max_mA": 113.8,
+    "current_measured_at": "the 1 ohm current-sense shunt",
+    "error_amp_model": "1e5 gain, output limited to the -5/+18 V rails, 1 kohm output impedance",
+    "MODEL_NOTE": "SIMULATED. Single-diode module model, not a measurement. The clamp point depends on the modelled base drive."
+  },
+  "protocols": {
+    "n_protocols": 18,
+    "n_families": 6,
+    "families": {
+      "D": 3,
+      "L": 3,
+      "LC": 3,
+      "O": 3,
+      "T": 3,
+      "V": 3
+    }
+  },
+  "version": "1.0.1.dev0"
+}

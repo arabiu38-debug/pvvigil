@@ -1,0 +1,11 @@
+{
+  "channels": 8,
+  "n_line_items": 32,
+  "board_level_usd": 559.7,
+  "per_channel_usd": 26.42,
+  "channel_subtotal_usd": 211.36,
+  "total_usd": 771.06,
+  "cost_per_channel_usd": 96.38,
+  "price_basis": "indicative low-volume unit prices, 2026; NOT quotes",
+  "review_status": "Parts, packages and 18 V ratings author-reviewed for v1.0.0; confirm distributor stock before ordering"
+}

@@ -1,0 +1,36 @@
+# Provenance
+
+pvvigil generates its own data; it does not ingest an external dataset. The
+inputs to this build are therefore documents and datasheets, not files, and
+each is recorded here rather than downloaded into the repository.
+
+2026-09-03  ISOS protocol semantics and reporting checklist
+            Khenkin, M. V. et al., Nature Energy 5, 35-49 (2020).
+            https://www.nature.com/articles/s41560-019-0529-5
+            Used for: protocol families, sophistication levels, tolerance
+            bands, MPPT reporting requirement, checklist field categories.
+            NOT redistributed. The encoding in firmware/pvvigil/protocols/
+            isos.py is the author's reading of this source, checked line by
+            line against it before the v1.0.0 release.
+
+2026-09-03  Prior open hardware, cited as related work in hardware/DESIGN.md
+            12-channel MPPT logger, IEEE PVSC 48, 1204-1207 (2021).
+            perovskino, https://github.com/ej-jp/perovskino
+            Used for: establishing the cell-vs-module scope boundary.
+            No code or design from either is incorporated.
+
+2026-09-03  Component datasheets (TI, Analog Devices, Sensirion, onsemi,
+            Vishay, Nexperia, Phoenix Contact, MEAN WELL, Omron, Heraeus).
+            Used for: part numbers, pinouts, electrical limits, indicative
+            pricing in hardware/bom/bom.csv. Not redistributed. Parts,
+            packages and 18 V ratings author-reviewed before release.
+
+Generated artifacts and the tools that made them:
+  ngspice (Ubuntu package)  -> hardware/spice/out_*.txt, frontend_validation.json
+  code/02_run_demo.py       -> data/processed/run*_{timeseries,jv,metadata}.*
+  code/03_qa.py             -> data/processed/qa_report.txt, paper/stats.json
+  code/04_figures.py        -> paper/figures/*.png
+  code/05_report.js         -> paper/pvvigil_report.docx
+
+All device data in data/processed/ is SIMULATED. No physical measurement
+appears anywhere in this repository.

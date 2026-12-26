@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.DS_Store
+data/raw/*.tmp
+*.log
+.env
+secrets.*
+data/processed/_test/
+paper/*.pdf
+paper/pg-*.jpg
+.pytest_cache/
+# Simulated run outputs: large, and rewritten on every run of code/02_run_demo.py
+data/processed/*_jv.csv
+data/processed/*_timeseries.csv

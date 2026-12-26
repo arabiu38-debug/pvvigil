@@ -1,0 +1,169 @@
+{
+  "schema_version": "pvvigil-run-1.0",
+  "run_id": "runA_isos_l3_in_tolerance",
+  "started_utc": "2026-12-26T01:46:15+00:00",
+  "backend": "SimulatedHAL (NO HARDWARE -- all values are modelled)",
+  "simulated": true,
+  "config": {
+    "run_id": "runA_isos_l3_in_tolerance",
+    "protocol": "ISOS-L-3",
+    "bias": "mppt",
+    "duration_h": 1000.0,
+    "sample_interval_s": 900.0,
+    "jv_interval_s": 86400.0,
+    "jv_schedule": "tapered",
+    "jv_early_hours": [
+      0.0,
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      12.0,
+      24.0
+    ],
+    "fixed_bias_V": 0.0,
+    "jv_illumination_W_m2": null,
+    "temperature_setpoint_C": null,
+    "oc_step_V": 0.05,
+    "channels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "mppt": {
+      "algorithm": "perturb_and_observe_dwelled",
+      "step_V": 0.02,
+      "dwell_s": 2.0,
+      "min_step_V": 0.002,
+      "max_step_V": 0.1,
+      "adaptive": true,
+      "reversal_confirmations": 2,
+      "v_min": 0.0,
+      "v_max": 14.0,
+      "implementation": "pvvigil.measure.MPPTracker"
+    },
+    "jv": {
+      "v_start": -0.5,
+      "v_end": 8.0,
+      "step_V": 0.05,
+      "dwell_s": 0.05,
+      "directions": [
+        "forward",
+        "reverse"
+      ],
+      "preconditioning": "none",
+      "precondition_s": 0.0,
+      "precondition_V": 0.0,
+      "scan_rate_V_per_s": 1.0
+    },
+    "operator": "A. Rabiu",
+    "device_description": "SIMULATED 11 cm2 p-i-n minimodule, 7 sub-cells in series (model only; not a fabricated device)",
+    "device_active_area_cm2": 11.0,
+    "notes": ""
+  },
+  "protocol": {
+    "declared": "ISOS-L-3",
+    "description": "Light soaking, controlled temperature and humidity, at MPPT.",
+    "level": 3,
+    "family": "L",
+    "temperature_setpoint_C": 65.0
+  },
+  "preflight": {
+    "declared_protocol": "ISOS-L-3",
+    "conformant": true,
+    "achieved_protocol": "ISOS-L-3",
+    "failures": [],
+    "warnings": []
+  },
+  "timing": {
+    "n_samples": 4001,
+    "n_slots_missed": 0,
+    "max_sample_gap_s": 900.0,
+    "clock": "simulated",
+    "sample_interval_s": 900.0,
+    "elapsed_s": 3600016.0
+  },
+  "conditions": {
+    "temperature_device_C": {
+      "mean": 64.998,
+      "min": 64.111,
+      "max": 65.825,
+      "n": 4001,
+      "frac_out_of_band_by_setpoint": {
+        "65+/-2": 0.0,
+        "85+/-2": 1.0
+      },
+      "frac_out_of_band": 0.0
+    },
+    "temperature_ambient_C": {
+      "mean": 24.005,
+      "min": 23.01,
+      "max": 25.107,
+      "n": 4001
+    },
+    "relative_humidity_pct": {
+      "mean": 49.99,
+      "min": 46.358,
+      "max": 53.242,
+      "n": 4001,
+      "frac_out_of_band_by_setpoint": {
+        "50+/-10": 0.0
+      },
+      "frac_out_of_band": 0.0
+    },
+    "irradiance_W_m2": {
+      "mean": 1000.102,
+      "min": 984.046,
+      "max": 1014.511,
+      "n": 4001,
+      "frac_lit": 1.0
+    },
+    "max_jv_interval_s": 86400.0
+  },
+  "conformance": {
+    "declared_protocol": "ISOS-L-3",
+    "conformant": true,
+    "achieved_protocol": "ISOS-L-3",
+    "failures": [],
+    "warnings": []
+  },
+  "reporting_checklist": {
+    "device_architecture": "NOT_SUPPLIED",
+    "device_active_area_cm2": 11.0,
+    "n_subcells": "NOT_SUPPLIED",
+    "encapsulation": "NOT_SUPPLIED",
+    "substrate": "NOT_SUPPLIED",
+    "atmosphere": "NOT_SUPPLIED",
+    "initial_pce_pct": "NOT_SUPPLIED",
+    "initial_voc_V": "NOT_SUPPLIED",
+    "initial_jsc_mA_cm2": "NOT_SUPPLIED",
+    "initial_ff": "NOT_SUPPLIED",
+    "preconditioning": "none",
+    "jv_scan_rate_V_per_s": 1.0,
+    "jv_scan_directions": [
+      "forward",
+      "reverse"
+    ],
+    "jv_dwell_s": 0.05,
+    "hysteresis_index": "NOT_SUPPLIED",
+    "bias_condition": "mppt",
+    "temperature_measurement_location": "NOT_SUPPLIED",
+    "n_devices": 8,
+    "reporting_statistic": "NOT_SUPPLIED",
+    "t80_h": "NOT_SUPPLIED",
+    "ts80_h": "NOT_SUPPLIED",
+    "burn_in_h": "NOT_SUPPLIED",
+    "light_source": "NOT_SUPPLIED",
+    "spectral_match": "NOT_SUPPLIED",
+    "uv_content": "NOT_SUPPLIED",
+    "mppt_algorithm": "perturb_and_observe_dwelled",
+    "mppt_hardware": "SimulatedHAL (NO HARDWARE -- all values are modelled)",
+    "mppt_dwell_s": 2.0
+  }
+}

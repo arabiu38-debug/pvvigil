@@ -1,0 +1,11 @@
+.git
+.venv
+.pytest_cache
+.DS_Store
+**/__pycache__
+**/*.pyc
+**/*.egg-info
+# Large simulated run outputs; code/02_run_demo.py regenerates them
+data/processed/*_jv.csv
+data/processed/*_timeseries.csv
+data/processed/_test

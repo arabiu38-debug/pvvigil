@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use pvvigil, please cite it as below."
+title: "pvvigil: an ISOS-conformant open-hardware stability logger for thin-film photovoltaic modules"
+version: "1.0.0"
+date-released: "2026-09-03"
+type: software
+authors:
+  - family-names: "Rabiu"
+    given-names: "Abdulai"
+    orcid: "https://orcid.org/0000-0002-3739-140X"
+    email: "arabiu@rockets.utoledo.edu"
+    affiliation: "Research Assistant, Wright Center for Photovoltaics Innovation and Commercialization, Department of Physics & Astronomy, Toledo, USA"
+license: MIT
+license-url: "https://github.com/[USERNAME]/pvvigil/blob/main/LICENSE"
+repository-code: "https://github.com/[USERNAME]/pvvigil"
+abstract: >-
+  pvvigil is an open-hardware eight-channel source-measure instrument for
+  ageing thin-film photovoltaic modules and minimodules under a declared ISOS
+  stability protocol. The operator declares a protocol before the run; the
+  instrument verifies that the rig can support it, records the conditions
+  actually held, and downgrades the run in its own metadata if those
+  conditions drift outside the declared band. Each run emits a partially
+  auto-filled ISOS reporting checklist. Version 1.0 comprises the hardware
+  design, bill of materials, firmware, assembly and calibration procedures,
+  analysis code, and a simulated demonstration; no hardware has yet been
+  fabricated.
+keywords:
+  - "perovskite"
+  - "photovoltaics"
+  - "ISOS"
+  - "stability"
+  - "open hardware"
+  - "MPPT"
+  - "minimodule"
+  - "reliability"

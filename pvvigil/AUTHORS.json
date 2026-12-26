@@ -1,0 +1,21 @@
+{
+  "title": "pvvigil: an ISOS-conformant open-hardware stability logger for thin-film photovoltaic modules",
+  "version": "1.0.0-draft",
+  "authors": [
+    {
+      "given_names": "Abdulai",
+      "family_name": "Rabiu",
+      "name": "Abdulai Rabiu",
+      "orcid": "0000-0002-3739-140X",
+      "email": "arabiu@rockets.utoledo.edu",
+      "affiliation": "Research Assistant, Wright Center for Photovoltaics Innovation and Commercialization, Department of Physics & Astronomy, Toledo, USA",
+      "credit": ["Conceptualization", "Methodology", "Software", "Investigation", "Writing - original draft"]
+    }
+  ],
+  "licenses": {
+    "hardware": "CERN-OHL-W-2.0",
+    "software": "MIT",
+    "documentation": "CC-BY-4.0"
+  },
+  "keywords": ["perovskite", "photovoltaics", "ISOS", "stability", "open hardware", "MPPT", "minimodule", "reliability"]
+}

@@ -1,0 +1,33 @@
+ref,qty_per_unit,scope,qty_total_8ch,part_number,manufacturer,description,unit_price_usd,extended_usd,notes
+A1,1,board,1,Raspberry Pi 5 4GB,Raspberry Pi,"Host computer, runs the pvvigil firmware",60.00,60.00,
+A2,1,board,1,SanDisk Extreme 64GB A2,SanDisk,"microSD, endurance grade for long logging runs",12.00,12.00,
+U1-U2,2,board,2,ADS131M08IPBSR,Texas Instruments,"8-channel 24-bit simultaneous-sampling delta-sigma ADC, SPI",12.50,25.00,16 ADC channels total: V and I per measurement channel
+U3-U4,2,board,2,AD5686RBRUZ,Analog Devices,"Quad 16-bit DAC, 2.5 V internal reference, SPI",14.80,29.60,"8 DAC channels, one per measurement channel"
+U5,1,board,1,REF5025AIDR,Texas Instruments,"2.5 V precision voltage reference, 3 ppm/degC",5.40,5.40,
+U10,1,channel,8,OPA192IDR,Texas Instruments,"Precision zero-drift op-amp, error amplifier",3.90,31.20,
+Q1,1,channel,8,BD139,onsemi,"NPN output transistor, sourcing half of the class-AB pair",0.45,3.60,
+Q2,1,channel,8,BD140,onsemi,"PNP output transistor, sinking half of the class-AB pair",0.45,3.60,
+Q3,1,channel,8,BC847B,Nexperia,"NPN compliance limiter, source direction",0.10,0.80,
+Q4,1,channel,8,BC857B,Nexperia,"PNP compliance limiter, sink direction",0.10,0.80,
+U11,1,channel,8,INA828IDR,Texas Instruments,"Instrumentation amplifier, Kelvin voltage sense",4.60,36.80,
+U12,1,channel,8,INA828IDR,Texas Instruments,"Instrumentation amplifier, shunt current sense",4.60,36.80,
+U13,1,channel,8,ADG1219BRJZ,Analog Devices,"SPDT analog switch, shunt range selection",2.10,16.80,Check continuous-current rating and on-resistance against its place in the current path (hardware/DESIGN.md s9)
+R1,1,channel,8,PCS2512 1R0 0.1%,Vishay,"1 ohm precision shunt, high-current range",3.20,25.60,"0.1 % tolerance, 15 ppm/degC; the dominant current-accuracy term"
+R2,1,channel,8,PCS2512 100R 0.1%,Vishay,"100 ohm precision shunt, low-current range",3.20,25.60,
+R3,1,channel,8,MRA05 6R2 1% 2W,TE Connectivity,"6.2 ohm compliance-limit resistor, 2 W",0.55,4.40,"UNDER REDESIGN: the corrected simulation clamps at 123 mA, inside the 200 mA envelope; resize with the base drive before ordering (hardware/DESIGN.md s9)"
+R4-R9,6,channel,48,0.1% thin film 0805,Vishay,"Scaler and divider network, 0.1 %, 25 ppm/degC",0.22,10.56,
+J1,1,channel,8,Phoenix 1803633,Phoenix Contact,"4-pole terminal block: force high/low, sense high/low",1.85,14.80,Four poles per channel is what makes Kelvin sensing possible
+U20-U21,2,board,2,MAX31865ATP+,Analog Devices,"4-wire RTD-to-digital converter, SPI",6.90,13.80,
+RT1-RT8,8,board,8,PT1000 class A adhesive,Heraeus,"Device backsheet temperature sensor, one per channel",8.50,68.00,Bonded to the backsheet; mounting location must be declared in the checklist
+U22,1,board,1,SHT45-AD1B-R2,Sensirion,"Ambient temperature and humidity sensor, I2C, +/-1.0 % RH",6.20,6.20,
+U23,1,board,1,DS3231SN,Analog Devices,Temperature-compensated RTC with battery backup,6.50,6.50,Timestamps must survive power loss on a six-week run
+PD1,1,board,1,"Reference PV cell, calibrated",-,"Irradiance reference, spectrally matched to the DUT",180.00,180.00,Calibration certificate number and interval must be recorded in data/raw/CALIBRATION_LOG.csv at calibration time
+PS1,1,board,1,MEAN WELL RS-50-24,MEAN WELL,24 V 50 W supply,18.00,18.00,
+U30,1,board,1,LM317T + heatsink,Texas Instruments,18 V analog positive rail regulator,2.40,2.40,
+U31,1,board,1,LT1054CN8,Analog Devices,Charge-pump inverter for the -5 V rail,4.30,4.30,The negative rail is what allows reverse bias for ISOS-V. Rated 100 mA: too little for eight channels sinking ~33 mA each (hardware/DESIGN.md s9)
+U32,1,board,1,TPS7A4901DGNR,Texas Instruments,"Low-noise LDO, analog supply",3.10,3.10,
+K1,1,board,1,G5V-2-H1 relay module,Omron,Characterisation-lamp switching for dark-storage protocols,6.80,6.80,"Required for ISOS-D and ISOS-V: J-V under illumination, ageing in the dark"
+J10,1,board,1,MAX3485 RS-485 header,Analog Devices,Chamber telemetry interface (Modbus RTU),3.60,3.60,
+PCB1,1,board,1,4-layer PCB 160x100 mm,-,"Main board, ENIG finish",42.00,42.00,"Layout not yet routed; scheduled for v1.1, see docs/NEXT_STEPS.md"
+ENC1,1,board,1,Hammond 1455T1601,Hammond,Extruded aluminium enclosure,28.00,28.00,
+MISC,1,board,1,"Passives, connectors, hardware",-,"Decoupling, bulk capacitance, standoffs, wiring",45.00,45.00,
