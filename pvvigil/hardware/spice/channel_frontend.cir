@@ -1,0 +1,94 @@
+* pvvigil per-channel four-quadrant SMU front end -- DRAFT
+* Voltage-source mode driving a PV minimodule that SOURCES current.
+* The amplifier must sink that current (quadrant IV) to hold the module
+* below Voc, and source current to push it above Voc for reverse/forward
+* sweeps. Hence a push-pull output stage inside the feedback loop.
+*
+* Topology per channel:
+*   DAC (0-5 V, 16-bit) -> x3.3 scaler -> error amp -> class-AB buffer
+*   -> shunt Rsh -> FORCE terminal.  SENSE terminals are Kelvin.
+*
+* This deck validates: (1) the loop holds the programmed voltage while
+* sinking module photocurrent, (2) the shunt burden voltage stays inside
+* the instrumentation-amp input range, (3) settling is fast enough for the
+* J-V dwell times the firmware uses.
+
+.title pvvigil channel front end
+
+*** supplies ***
+Vpos npos 0 DC 18
+Vneg nneg 0 DC -5
+
+*** DAC output, swept as the sweep generator ***
+Vdac ndac 0 DC 1.0 PULSE(0.90 1.60 1m 1u 1u 10m 20m)
+
+*** x3.3 scaler: 0-5 V DAC -> 0-16.5 V force range ***
+* ideal-ish gain block using a VCVS keeps the deck focused on the output stage
+Escale nsetraw 0 ndac 0 3.3
+Voff nset nsetraw DC -2
+
+*** error amplifier: high-gain single-pole model (OPA192-like) ***
+* differential input: nset vs nsense_hi (feedback from the Kelvin sense)
+Eerr nerr 0 nset nsense_hi 1e5
+Rp nerr nerrf 1k
+Cp nerrf 0 1.6u          ; ~100 Hz dominant pole -> ~10 MHz GBW
+* clamp the drive to the rails
+.model DCLAMP D(Is=1e-14 N=0.01)
+Dhi nerrf npos DCLAMP
+Dlo nneg nerrf DCLAMP
+
+*** Vbe-multiplier split drive: separate base nodes kill the reverse-active
+*** conduction path that a shared drive node creates in the limiter pair. ***
+Vbias_n nbn nerrf DC 0.65
+Vbias_p nerrf nbp DC 0.65
+
+*** class-AB output pair inside the loop (BD139/BD140 complementary) ***
+Qn nposc nbn nemit QNPN
+Qp nnegc nbp nemit QPNP
+Vposc npos nposc DC 0
+Vnegc nnegc nneg DC 0
+.model QNPN NPN(Is=1e-14 Bf=100 Vaf=100 Rb=10 Re=0.1 Cje=100p Cjc=20p Tf=1n)
+.model QPNP PNP(Is=1e-14 Bf=100 Vaf=100 Rb=10 Re=0.1 Cje=100p Cjc=20p Tf=1n)
+
+*** bidirectional compliance limiter. Rlim = 6.2 ohm sized from the SIMULATED
+*** clamp point, not from the ideal 0.6 V/Rlim: the discrete Vbe limiter has a
+*** soft knee and clamps well above the textbook value.
+*** Each limiter collector goes to ITS OWN output device base; a shared
+*** drive node forward-biases the base-collector junctions in the opposite
+*** quadrant and steals ~9 mA even at Isc (found by simulation). ***
+Rlim nemit nlim 6.2
+Qlim_src nbn nemit nlim QNPN
+Qlim_snk nbp nemit nlim QPNP
+
+*** current-sense shunt, LOW range 1 ohm; HIGH range 100 ohm switched in by
+*** ADG1219 for low-irradiance work -- see hardware/DESIGN.md ***
+Rsh nlim nforce 1
+
+*** cable / contact resistance the Kelvin sense is there to reject ***
+Rlead_f nforce ndut_p 0.25
+Rlead_r ndut_n 0 0.25
+
+*** Kelvin sense taps at the device, not at the force terminal ***
+Rsense_hi ndut_p nsense_hi 1meg
+Rsense_lo ndut_n nsense_lo 1meg
+
+*** DEVICE UNDER TEST: 11 cm^2 p-i-n minimodule, 7 sub-cells in series ***
+* single-diode model, photocurrent source. Jsc ~ 21 mA/cm^2 over a 1.57 cm^2
+* sub-cell aperture -> ~33 mA module current; Voc ~ 7.5 V total.
+Iph ndut_n ndut_p DC 33m
+Dmod ndut_p ndut_n DMOD
+.model DMOD D(Is=3.5e-19 N=7 Rs=1)   ; Is set so Voc matches the Python
+                                     ; device model used in the demonstration
+Rshunt ndut_p ndut_n 20k
+
+.control
+set noaskquit
+* ---- DC sweep: full J-V from -1 V to +9 V at the device ----
+dc Vdac 0.0 5.0 0.01
+wrdata /home/claude/pvvigil/hardware/spice/out_dc.txt v(ndut_p,ndut_n) i(Vposc) i(Vnegc) v(nsense_hi,nsense_lo) v(nforce)
+* ---- transient: step settling for the sweep dwell budget ----
+tran 2u 8m
+wrdata /home/claude/pvvigil/hardware/spice/out_tran.txt v(ndut_p,ndut_n) v(nset)
+.endc
+
+.end

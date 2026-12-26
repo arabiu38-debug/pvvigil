@@ -1,0 +1,17 @@
+{
+  "runA_isos_l3_in_tolerance": {
+    "protocol": "ISOS-L-3",
+    "conformant": true,
+    "achieved": "ISOS-L-3"
+  },
+  "runB_isos_l3_chamber_drift": {
+    "protocol": "ISOS-L-3",
+    "conformant": false,
+    "achieved": "ISOS-L-2"
+  },
+  "runC_isos_d2_dark_65C": {
+    "protocol": "ISOS-D-2",
+    "conformant": true,
+    "achieved": "ISOS-D-2"
+  }
+}
