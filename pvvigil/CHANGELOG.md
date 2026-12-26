@@ -86,6 +86,9 @@ version.
 - The version is read from `pvvigil.__version__` in the QA report and the
   docx.
 - There are 26 new regression tests, 58 in all.
+- A `Dockerfile` and `run-docker.sh` run the tests and the whole pipeline
+  in a container with Python, ngspice and Node.js `docx`. The container
+  reproduces the committed QA report and `stats.json` byte for byte.
 
 ### Still open (needs the author)
 

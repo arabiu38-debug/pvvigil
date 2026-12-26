@@ -1,7 +1,7 @@
 {
   "schema_version": "pvvigil-run-1.0",
   "run_id": "runC_isos_d2_dark_65C",
-  "started_utc": "2026-12-26T01:11:57+00:00",
+  "started_utc": "2026-12-26T01:46:19+00:00",
   "backend": "SimulatedHAL (NO HARDWARE -- all values are modelled)",
   "simulated": true,
   "config": {

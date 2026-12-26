@@ -70,6 +70,9 @@ npm install docx && node code/05_report.js   # technical report
 python -m pytest tests/ -q            # 58 tests
 ```
 
+To run everything in a container instead, with nothing to install but Docker,
+see [Running with Docker](#running-with-docker).
+
 Running a protocol against the simulated backend:
 
 ```python
@@ -106,6 +109,97 @@ m["burn_in_h"]             # fitted, not eyeballed
 ```
 
 Metrics that cannot be computed return a **reason**, not a null.
+
+## Running with Docker
+
+`run-docker.sh` builds a container image and runs pvvigil inside it. The
+image has everything the pipeline needs: Python with numpy, pandas,
+matplotlib and pytest; ngspice for the front-end checks (`01`); and Node.js
+with `docx` for the report (`05`). The only thing to install is
+[Docker](https://docs.docker.com/get-docker/), and its daemon must be
+running.
+
+Run the script from this directory (the one containing `Dockerfile`):
+
+```bash
+./run-docker.sh
+```
+
+This builds the image, runs the 58 tests, then runs `code/00` to `05` in
+order and leaves the outputs in the repository. The first build downloads
+the base image and takes about a minute. Later runs reuse the cache and
+start in a few seconds.
+
+### Commands
+
+| Command | What it does |
+| --- | --- |
+| `./run-docker.sh` or `./run-docker.sh all` | Tests, then the whole pipeline |
+| `./run-docker.sh pipeline` | The pipeline only (`code/00` to `05`) |
+| `./run-docker.sh test` | The tests only. Extra arguments go to pytest, e.g. `test -k burn_in -v` |
+| `./run-docker.sh step 02` | One pipeline script (`step 2` works too) |
+| `./run-docker.sh shell` | An interactive shell inside the container, at `/app` |
+| `./run-docker.sh build` | Build the image and stop |
+| `./run-docker.sh <command>` | Any other command, e.g. `./run-docker.sh python -c "import pvvigil; print(pvvigil.__version__)"`. `pvvigil` and `pvvigil_analysis` are importable without installing |
+
+`all` and `pipeline` accept `--provisional`, which watermarks the figures and
+the report as unverified: `./run-docker.sh pipeline --provisional`.
+
+### Options
+
+Options go before the command, e.g. `./run-docker.sh --isolated test`.
+
+| Option | Effect |
+| --- | --- |
+| `--isolated` | Run on the copy of the code baked into the image, without mounting this checkout. Outputs stay in the container and are discarded, so the repository is untouched. Useful as a clean check that everything reproduces. |
+| `--no-build` | Skip the image build before running. The build is cached and quick, so this rarely matters; the image must already exist. |
+| `--image NAME` | Build and run under a different image tag (default `pvvigil`). |
+| `-h`, `--help` | Show the usage text. |
+
+### Where the outputs go
+
+By default the script mounts this checkout at `/app` in the container and
+runs as your user. The scripts therefore read your current code, and write
+their outputs into the repository with your file ownership, exactly as a
+local run would:
+
+- `hardware/bom/`
+- `hardware/spice/`
+- `data/processed/`
+- `paper/stats.json`, `paper/figures/` and `paper/pvvigil_report.docx`
+
+Each run also rewrites the run start times in
+`data/processed/*_metadata.json` and the creation date inside the docx. The
+figures and the docx are rebuilt with the container's matplotlib and Node.js,
+so their bytes can differ from the committed copies even when every number is
+the same. `git status` therefore shows these files as changed after a run.
+`git checkout -- <file>` restores them; `--isolated` avoids the change.
+
+With `--isolated`, the image's copy of the code is what runs. The script
+rebuilds the image first, so that copy is current unless you pass
+`--no-build`.
+
+### Without the script
+
+The script only wraps two Docker commands, which you can run yourself:
+
+```bash
+docker build -t pvvigil .
+docker run --rm pvvigil              # tests, then the pipeline, in isolation
+docker run --rm pvvigil test         # any of the commands above
+docker run --rm -v "$PWD:/app" --user "$(id -u):$(id -g)" pvvigil pipeline   # write outputs here
+```
+
+### Troubleshooting
+
+- **`the Docker daemon is not running`**: start Docker Desktop (or
+  `sudo systemctl start docker` on Linux) and try again.
+- **`permission denied` running the script**: make it executable with
+  `chmod +x run-docker.sh`, or run `bash run-docker.sh`.
+- **Removing the image**: `docker rmi pvvigil` frees its roughly 700 MB.
+- The image pins its library versions in `docker/requirements.txt`. These
+  are the versions the pipeline was verified with: the container reproduces
+  the committed QA report and `stats.json` byte for byte.
 
 ## What is in the box
 

@@ -11,5 +11,8 @@ Run in order. Each script is independently runnable and idempotent.
 | `04_figures.py` | `paper/figures/*.png` (add `--provisional` to watermark unverified rebuilds) | ~5 s |
 | `05_report.js` | `paper/pvvigil_report.docx` (add `--provisional`; needs `npm install docx`) | ~3 s |
 
+`../run-docker.sh pipeline` runs all six in a container that has ngspice and
+`docx` installed (see the main README).
+
 `03` must run before `04` and `05`: both read every number they print from
 `paper/stats.json`, so no figure caption or sentence can drift from the data.
