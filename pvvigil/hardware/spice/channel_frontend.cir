@@ -29,7 +29,13 @@ Voff nset nsetraw DC -2
 
 *** error amplifier: high-gain single-pole model (OPA192-like) ***
 * differential input: nset vs nsense_hi (feedback from the Kelvin sense)
-Eerr nerr 0 nset nsense_hi 1e5
+* Output limited to the supply rails. An unlimited source here let the drive
+* node reach hundreds of kV and push amps into the device, which hid where
+* the compliance limiter actually clamps. Rp is the model's output impedance
+* and therefore also sets the base drive available to the output pair; the
+* clamp point depends on it, so treat the clamp result as conditional on this
+* drive model until the real base-drive network is designed.
+Berr nerr 0 V = max(-5, min(18, 1e5*(v(nset)-v(nsense_hi))))
 Rp nerr nerrf 1k
 Cp nerrf 0 1.6u          ; ~100 Hz dominant pole -> ~10 MHz GBW
 * clamp the drive to the rails
@@ -85,10 +91,12 @@ Rshunt ndut_p ndut_n 20k
 set noaskquit
 * ---- DC sweep: full J-V from -1 V to +9 V at the device ----
 dc Vdac 0.0 5.0 0.01
-wrdata /home/claude/pvvigil/hardware/spice/out_dc.txt v(ndut_p,ndut_n) i(Vposc) i(Vnegc) v(nsense_hi,nsense_lo) v(nforce)
+* relative paths: ngspice is run from hardware/spice/
+* v(nlim,nforce) is the drop across the 1 ohm shunt, i.e. the device current
+wrdata out_dc.txt v(ndut_p,ndut_n) i(Vposc) i(Vnegc) v(nsense_hi,nsense_lo) v(nforce) v(nlim,nforce)
 * ---- transient: step settling for the sweep dwell budget ----
 tran 2u 8m
-wrdata /home/claude/pvvigil/hardware/spice/out_tran.txt v(ndut_p,ndut_n) v(nset)
+wrdata out_tran.txt v(ndut_p,ndut_n) v(nset)
 .endc
 
 .end
