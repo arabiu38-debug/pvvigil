@@ -6,8 +6,8 @@ build-backend = "setuptools.build_meta"
 name = "pvvigil"
 version = "1.0.0"
 description = "ISOS-conformant open-hardware stability logger for thin-film PV modules"
-readme = "../README.md"
-requires-python = ">=3.10"
+readme = "README.md"
+requires-python = ">=3.9"
 license = {text = "MIT"}
 authors = [{name = "Abdulai Rabiu", email = "arabiu@rockets.utoledo.edu"}]
 keywords = ["perovskite", "photovoltaics", "ISOS", "stability", "open hardware", "MPPT"]
