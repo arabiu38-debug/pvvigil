@@ -9,7 +9,9 @@ without its definition attached.
   T80     time to 80 % of the initial performance metric
   Ts80    time to 80 % of the post-burn-in peak (the 's' for stabilised)
   T80*    extrapolated T80, only when the run did not reach the threshold,
-          always flagged as an extrapolation with the model named
+          always flagged as an extrapolation with the model named, and
+          reported with a range from two models fitted to the post-burn-in
+          decay, because one model's value alone overstates the certainty
 
 A metric that cannot be computed returns a reason string rather than None, so
 a missing value in a report can always be traced to why.
@@ -21,9 +23,12 @@ from dataclasses import dataclass, asdict
 
 import numpy as np
 
-BURN_IN_SLOPE_FRACTION = 0.2   # burn-in ends when |dP/dt| falls below this
-                               # fraction of its initial magnitude
+BURN_IN_SLOPE_RATIO = 4.0      # burn-in must decay at least this many times
+                               # faster than the decay that follows it
+BURN_IN_MIN_LOSS = 0.01        # and lose at least 1 % of initial performance
+BURN_IN_END_TAUS = 3.0         # burn-in ends after 3 time constants (95 %)
 MIN_POINTS = 8
+# These are pvvigil defaults, not values from the consensus statement.
 
 
 @dataclass
@@ -33,60 +38,89 @@ class MetricResult:
     extrapolated: bool = False
     model: str | None = None
     reason: str | None = None
+    range_h: list[float] | None = None
 
     def as_dict(self) -> dict:
         return asdict(self)
 
 
-def _smooth(y: np.ndarray, window: int = 9) -> np.ndarray:
-    if len(y) < window or window < 3:
-        return y.astype(float)
-    if window % 2 == 0:
-        window += 1
-    kernel = np.ones(window) / window
-    pad = window // 2
-    lead = np.full(pad, y[0])
-    tail = np.full(pad, y[-1])
-    padded = np.concatenate((lead, y, tail))
-    return np.convolve(padded, kernel, mode="valid")
+def _fit_burn_in(t_h: np.ndarray, y: np.ndarray) -> tuple[float, np.ndarray, float] | None:
+    """Least-squares fit of y = c0 + c1 t + c2 exp(-t / tau).
+
+    Linear in (c0, c1, c2) for a given tau, so tau is found by a search over
+    a log-spaced grid. Returns (tau, coefficients, sse).
+    """
+    pos = np.diff(t_h)
+    pos = pos[pos > 0]
+    if not len(pos):
+        return None
+    tau_lo = max(float(pos.min()) / 4.0, 1e-3)
+    tau_hi = float(t_h[-1]) / 3.0
+    if tau_hi <= tau_lo:
+        return None
+    best = None
+    ones = np.ones_like(t_h)
+    for tau in np.geomspace(tau_lo, tau_hi, 240):
+        X = np.column_stack((ones, t_h, np.exp(-t_h / tau)))
+        c, *_ = np.linalg.lstsq(X, y, rcond=None)
+        sse = float(np.sum((X @ c - y) ** 2))
+        if best is None or sse < best[2]:
+            best = (float(tau), c, sse)
+    return best
 
 
 def find_burn_in(t_h: np.ndarray, p: np.ndarray) -> tuple[float | None, str]:
-    """Locate the end of burn-in from where the decay rate flattens.
+    """Locate the end of burn-in by fitting it, not by eyeballing.
 
-    Fitted, not eyeballed: the break point is the first time the smoothed
-    derivative falls below a fixed fraction of its initial magnitude.
+    The first half of the run is fitted with an exponential burn-in on top of
+    a linear long-term decay. Burn-in is accepted only if it is a real loss
+    of at least BURN_IN_MIN_LOSS that decays at least BURN_IN_SLOPE_RATIO
+    times faster than what follows. Its end is BURN_IN_END_TAUS time
+    constants, so the estimate is continuous in time rather than snapped to
+    the J-V schedule. A curve with no distinct burn-in returns None.
     """
+    t_h = np.asarray(t_h, dtype=float)
+    p = np.asarray(p, dtype=float)
     if len(t_h) < MIN_POINTS:
         return None, "too few points to locate a burn-in break"
-    ps = _smooth(p)
-    with np.errstate(invalid="ignore"):
-        slope = np.gradient(ps, t_h)
-    early = slope[: max(3, len(slope) // 20)]
-    s0 = float(np.mean(np.abs(early)))
-    if s0 <= 0 or not np.isfinite(s0):
-        return None, "initial decay rate is zero or undefined"
-    thresh = BURN_IN_SLOPE_FRACTION * s0
+    if not np.isfinite(p[0]) or p[0] <= 0:
+        return None, "initial performance is zero or undefined"
+    y = p / p[0]
     horizon = 0.5 * float(t_h[-1])
-    for k in range(len(slope)):
-        if abs(slope[k]) < thresh:
-            t_break = float(t_h[k])
-            if t_break > horizon:
-                return None, (
-                    f"decay rate first flattened at {t_break:.0f} h, past half "
-                    f"the {t_h[-1]:.0f} h run. This is long-term decay, not "
-                    "burn-in. Burn-in in perovskite devices is an hours-scale "
-                    "process; characterise more densely early (RunConfig."
-                    "jv_schedule='tapered') or report Ts80 as unavailable."
-                )
-            n_early = int(np.sum(t_h <= t_break))
-            if n_early < 4:
-                return t_break, (
-                    f"break at {t_break:.1f} h rests on only {n_early} points; "
-                    "treat as indicative and characterise more densely early"
-                )
-            return t_break, "ok"
-    return None, "decay rate never flattened; run may be entirely burn-in"
+    window = t_h <= horizon
+    if window.sum() < MIN_POINTS:
+        window = np.ones_like(t_h, dtype=bool)
+    fit = _fit_burn_in(t_h[window], y[window])
+    if fit is None:
+        return None, "burn-in fit did not converge"
+    tau, c, _ = fit
+    loss, late_slope = float(c[2]), abs(float(c[1]))
+    early_slope = loss / tau
+    if loss < BURN_IN_MIN_LOSS:
+        return None, (
+            f"no distinct burn-in: the fitted early loss is {loss:.1%} of "
+            f"initial, below the {BURN_IN_MIN_LOSS:.0%} threshold"
+        )
+    if early_slope < BURN_IN_SLOPE_RATIO * late_slope:
+        return None, (
+            "no distinct burn-in: the early decay is only "
+            f"{early_slope / max(late_slope, 1e-15):.1f}x faster than the "
+            f"decay after it (threshold {BURN_IN_SLOPE_RATIO:.0f}x)"
+        )
+    t_break = BURN_IN_END_TAUS * tau
+    if t_break > horizon:
+        return None, (
+            f"the fitted burn-in would end at {t_break:.0f} h, past half the "
+            f"{t_h[-1]:.0f} h run. This is long-term decay, not burn-in; report "
+            "Ts80 as unavailable."
+        )
+    n_early = int(np.sum(t_h <= t_break))
+    if n_early < 4:
+        return t_break, (
+            f"burn-in end at {t_break:.1f} h rests on only {n_early} points; "
+            "treat as indicative and characterise more densely early"
+        )
+    return t_break, "ok"
 
 
 def _first_crossing(t_h: np.ndarray, p: np.ndarray, level: float) -> float | None:
@@ -99,25 +133,81 @@ def _first_crossing(t_h: np.ndarray, p: np.ndarray, level: float) -> float | Non
 
 
 def _fit_stretched(t_h: np.ndarray, p: np.ndarray) -> tuple[float, float, float] | None:
-    """Least-squares fit of P(t) = P0 exp(-(t/tau)^beta) on a log-log grid."""
-    mask = (p > 0) & (t_h > 0)
+    """Least-squares fit of P(t) = A exp(-(t/tau)^beta), A free.
+
+    A is solved in closed form for each (tau, beta) on a grid. Fitting A
+    rather than pinning it to the first point keeps a burn-in from being read
+    as the start of the long-term decay.
+    """
+    mask = np.isfinite(p) & (t_h >= 0)
     if mask.sum() < MIN_POINTS:
         return None
     t, y = t_h[mask], p[mask]
-    p0 = float(y[0])
-    ratio = y / p0
-    ok = (ratio > 0) & (ratio < 1)
-    if ok.sum() < MIN_POINTS:
+    span = float(t[-1])
+    if span <= 0:
         return None
-    lhs = np.log(-np.log(ratio[ok]))
-    rhs = np.log(t[ok])
-    beta, intercept = np.polyfit(rhs, lhs, 1)
-    if not np.isfinite(beta) or beta <= 0:
+    best = None
+    for beta in np.linspace(0.3, 1.6, 53):
+        for tau in np.geomspace(span * 0.05, span * 500.0, 150):
+            f = np.exp(-((t / tau) ** beta))
+            a = float(f @ y / (f @ f))
+            sse = float(np.sum((a * f - y) ** 2))
+            if best is None or sse < best[0]:
+                best = (sse, a, float(tau), float(beta))
+    _, a, tau, beta = best
+    if a <= 0:
         return None
-    tau = math.exp(-intercept / beta)
-    if not np.isfinite(tau) or tau <= 0:
-        return None
-    return p0, tau, float(beta)
+    return a, tau, beta
+
+
+def _extrapolate_t80(t_h: np.ndarray, p: np.ndarray, p0: float,
+                     burn_in_h: float | None) -> dict:
+    """Extrapolated T80 from the post-burn-in decay, with a model range."""
+    use = t_h >= (burn_in_h or 0.0)
+    if use.sum() < MIN_POINTS:
+        use = np.ones_like(t_h, dtype=bool)
+    t, y = t_h[use], p[use]
+    target = 0.8 * p0
+    span = float(t_h[-1])
+
+    stretched = None
+    fit = _fit_stretched(t, y)
+    if fit is not None:
+        a, tau, beta = fit
+        if a > target:
+            stretched = tau * (math.log(a / target)) ** (1.0 / beta)
+    linear = None
+    slope, icpt = np.polyfit(t, y, 1)
+    if slope < 0:
+        linear = (target - icpt) / slope
+
+    if stretched is None:
+        return MetricResult(
+            None, "extrapolated T80", extrapolated=True,
+            reason="stretched-exponential fit did not converge",
+        ).as_dict()
+    bounds = sorted(x for x in (stretched, linear) if x is not None)
+    rng = [round(bounds[0], 1), round(bounds[-1], 1)]
+    value = bounds[0]    # report the conservative end: an extrapolated
+                         # lifetime should not overstate
+    lin_txt = (f"linear {linear:.0f} h" if linear is not None
+               else "linear fit not decaying")
+    return MetricResult(
+        value_h=round(value, 3),
+        definition="extrapolated time to 80 % of initial (conservative end "
+                   "of the model range)",
+        extrapolated=True,
+        model=(f"fits to the decay after {burn_in_h or 0:.0f} h: {lin_txt}; "
+               f"stretched exponential A exp(-(t/tau)^beta), tau={tau:.1f} h, "
+               f"beta={beta:.3f}, {stretched:.0f} h"),
+        reason=(
+            f"EXTRAPOLATED {value / span:.1f}x beyond the {span:.0f} h "
+            f"measured; the two models span {rng[0]:.0f}-{rng[1]:.0f} h. "
+            "Report as an extrapolation, with the retained fraction at the "
+            "end of the run."
+        ),
+        range_h=rng,
+    ).as_dict()
 
 
 def compute_metrics(t_h, performance) -> dict:
@@ -184,27 +274,7 @@ def compute_metrics(t_h, performance) -> dict:
 
     # --- extrapolation, only if the run never reached 80 % ---
     if crossing is None:
-        fit = _fit_stretched(t_h, p)
-        if fit is None:
-            out["T80_extrapolated"] = MetricResult(
-                None, "extrapolated T80", extrapolated=True,
-                reason="stretched-exponential fit did not converge",
-            ).as_dict()
-        else:
-            _, tau, beta = fit
-            t80x = tau * ((-math.log(0.8)) ** (1.0 / beta))
-            span = float(t_h[-1])
-            out["T80_extrapolated"] = MetricResult(
-                value_h=round(t80x, 3),
-                definition="extrapolated time to 80 % of initial",
-                extrapolated=True,
-                model=f"stretched exponential, tau={tau:.1f} h, beta={beta:.3f}",
-                reason=(
-                    f"EXTRAPOLATED {t80x / span:.1f}x beyond the {span:.0f} h "
-                    "measured. Report as an extrapolation."
-                    if t80x > span else None
-                ),
-            ).as_dict()
+        out["T80_extrapolated"] = _extrapolate_t80(t_h, p, p0, bi)
     else:
         out["T80_extrapolated"] = MetricResult(
             None, "extrapolated T80", extrapolated=True,
