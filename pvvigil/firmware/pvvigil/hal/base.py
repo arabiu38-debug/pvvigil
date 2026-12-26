@@ -58,6 +58,17 @@ class HAL(ABC):
     @abstractmethod
     def read_environment(self) -> Environment: ...
 
+    @property
+    def simulated_time(self) -> bool:
+        """True if the backend keeps its own simulated clock (see `elapsed_s`).
+        Real hardware runs on wall-clock time."""
+        return False
+
+    @property
+    def has_characterisation_lamp(self) -> bool:
+        """Whether `set_irradiance` can switch a characterisation lamp."""
+        return False
+
     def set_irradiance(self, w_m2: float) -> None:
         """Raise or drop characterisation illumination. On real hardware this
         drives the lamp relay; backends without a lamp should raise."""
@@ -66,7 +77,8 @@ class HAL(ABC):
         )
 
     def advance(self, seconds: float) -> None:
-        """No-op on real hardware; the simulator uses it to age devices."""
+        """Let `seconds` of time pass. No-op on real hardware, where time passes
+        by itself; the simulator uses it to move its clock and age devices."""
         return None
 
     def close(self) -> None:

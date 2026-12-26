@@ -56,6 +56,12 @@ class MPPTracker:
         self._last_p: float | None = None
         self._worse_count = 0
 
+    def reset_history(self) -> None:
+        """Forget the last power reading, e.g. after a J-V sweep has disturbed
+        the device, so the next comparison does not trigger a false reversal."""
+        self._last_p = None
+        self._worse_count = 0
+
     def update(self, hal: HAL, channel: int, sleep=time.sleep) -> tuple[float, float, float]:
         """Apply the current setpoint, dwell, measure, then decide the next step.
 

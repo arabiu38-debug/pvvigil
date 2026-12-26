@@ -126,6 +126,19 @@ class SimulatedHAL(HAL):
     def backend_name(self) -> str:
         return "SimulatedHAL (NO HARDWARE -- all values are modelled)"
 
+    @property
+    def simulated_time(self) -> bool:
+        return True
+
+    @property
+    def elapsed_s(self) -> float:
+        """Simulated seconds since the backend was created."""
+        return self._clock_s
+
+    @property
+    def has_characterisation_lamp(self) -> bool:
+        return True
+
     def set_environment(self, env: Environment) -> None:
         self._env = env
 

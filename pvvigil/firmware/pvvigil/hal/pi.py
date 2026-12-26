@@ -51,7 +51,10 @@ class PiHAL(HAL):
                  spi_bus: int = 0, dry_run: bool = False):
         self._n = n_channels
         self._cal = calibration or {}
-        self._range = ["low"] * n_channels   # 'low' = 100 ohm shunt
+        # Start on the high-current (1 ohm) range: a module's photocurrent
+        # would saturate the 100 ohm range (2.4 mA full scale) and put up to
+        # several volts of burden in series with the device.
+        self._range = ["high"] * n_channels  # 'low' = 100 ohm shunt
         self._dry_run = dry_run
         if dry_run:
             self._spi = self._i2c = None
@@ -91,14 +94,26 @@ class PiHAL(HAL):
         return self.measure(channel)
 
     def measure(self, channel: int) -> ChannelReading:
+        """Read V and I, re-reading after any range change.
+
+        A reading taken on the wrong range may be clipped, so it is never
+        returned: if autoranging switches the shunt, the channel is read again
+        on the new range.
+        """
         self._require_hardware()
+        for _ in range(3):
+            v, i = self._read_once(channel)
+            if not self._autorange(channel, i):
+                break
+        return ChannelReading(channel=channel, voltage_V=v, current_A=i)
+
+    def _read_once(self, channel: int) -> tuple[float, float]:
         raw_v = self._adc_read(2 * channel)
         raw_i = self._adc_read(2 * channel + 1)
         v = self._apply_cal(channel, "voltage", raw_v / INA_GAIN_VOLTAGE)
         shunt = SHUNT_LOW_OHM if self._range[channel] == "high" else SHUNT_HIGH_OHM
         i = self._apply_cal(channel, "current", (raw_i / INA_GAIN_CURRENT) / shunt)
-        self._autorange(channel, i)
-        return ChannelReading(channel=channel, voltage_V=v, current_A=i)
+        return v, i
 
     def read_environment(self) -> Environment:
         self._require_hardware()
@@ -135,12 +150,18 @@ class PiHAL(HAL):
         c = self._cal.get(f"ch{channel}", {}).get(kind, {})
         return value * c.get("gain", 1.0) + c.get("offset", 0.0)
 
-    def _autorange(self, channel: int, current_A: float) -> None:
+    def _autorange(self, channel: int, current_A: float) -> bool:
+        """Switch range if needed. Returns True if the range changed."""
         mag = abs(current_A)
         if self._range[channel] == "low" and mag > AUTORANGE_UP_A:
             self._set_range(channel, "high")
-        elif self._range[channel] == "high" and mag < AUTORANGE_DOWN_A:
+            self._range[channel] = "high"
+            return True
+        if self._range[channel] == "high" and mag < AUTORANGE_DOWN_A:
             self._set_range(channel, "low")
+            self._range[channel] = "low"
+            return True
+        return False
 
     # The four methods below are the entire hardware-specific surface.
     # Each is a direct transcription of the relevant datasheet transaction and
